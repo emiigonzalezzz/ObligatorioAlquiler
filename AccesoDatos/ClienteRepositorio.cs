@@ -1,8 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
-using System.Data;
-using Entidades;
+﻿using Entidades;
 using Microsoft.Data.SqlClient;
 namespace AccesoDatos
 {
