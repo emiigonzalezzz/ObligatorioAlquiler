@@ -2,7 +2,7 @@
 using System.Collections.Generic;
 using System.Text;
 using Entidades;
-
+ 
 namespace AccesoDatos{
     public interface IEquipamientoRepositorio{
         int Agregar(Equipamiento equipo);
