@@ -8,3 +8,4 @@ namespace Entidades{
         public int CantidadTotal { get; set; }
     }
 }
+ 
