@@ -275,5 +275,5 @@ namespace AccesoDatos{
                 IdDeposito = lector.GetInt32(5)
             };
         }
-    }
+    }  
 }
