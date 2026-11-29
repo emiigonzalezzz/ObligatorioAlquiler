@@ -45,7 +45,7 @@ namespace AccesoDatos{
         using (SqlConnection conexion = ConexionBD.ObtenerConexion()){
                 string consulta = @"
                     SELECT idEquipamiento, numeroSerie, modelo, marca
-                    FROM EQUIPO_INDIVIDUALIZABLE
+                    FROM EQUIPO_INDIVIDUALIZABLE  
                     WHERE idEquipamiento = @id";
         using (SqlCommand comando = new SqlCommand(consulta, conexion)){
                     comando.Parameters.AddWithValue("@id", id);

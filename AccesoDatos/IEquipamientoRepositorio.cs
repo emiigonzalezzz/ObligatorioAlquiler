@@ -6,7 +6,7 @@ using Entidades;
 namespace AccesoDatos{
     public interface IEquipamientoRepositorio{
         int Agregar(Equipamiento equipo);
-        int AgregarCompleto(
+        int AgregarCompleto(   
             Equipamiento equipo,
             EquipoIndividualizable individualizable,
             EquipoPorCantidad porCantidad);
