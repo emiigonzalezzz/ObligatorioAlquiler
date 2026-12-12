@@ -36,64 +36,71 @@
             btnModificar = new Button();
             btnLimpiar = new Button();
             dgvDepositos = new DataGridView();
+            lblTitulo = new Label();
+            btnVolver = new Button();
             ((System.ComponentModel.ISupportInitialize)dgvDepositos).BeginInit();
             SuspendLayout();
             // 
             // lblNombre
             // 
             lblNombre.AutoSize = true;
-            lblNombre.Location = new Point(27, 24);
+            lblNombre.Font = new Font("Segoe UI Semibold", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            lblNombre.Location = new Point(27, 45);
             lblNombre.Name = "lblNombre";
-            lblNombre.Size = new Size(51, 15);
+            lblNombre.Size = new Size(75, 21);
             lblNombre.TabIndex = 0;
-            lblNombre.Text = "Nombre";
+            lblNombre.Text = "Nombre:";
             // 
             // txtNombre
             // 
-            txtNombre.Location = new Point(99, 21);
+            txtNombre.Location = new Point(27, 69);
             txtNombre.Name = "txtNombre";
-            txtNombre.Size = new Size(168, 23);
+            txtNombre.Size = new Size(584, 23);
             txtNombre.TabIndex = 1;
             // 
             // lblDireccion
             // 
             lblDireccion.AutoSize = true;
-            lblDireccion.Location = new Point(27, 67);
+            lblDireccion.Font = new Font("Segoe UI Semibold", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            lblDireccion.Location = new Point(27, 104);
             lblDireccion.Name = "lblDireccion";
-            lblDireccion.Size = new Size(57, 15);
+            lblDireccion.Size = new Size(83, 21);
             lblDireccion.TabIndex = 2;
-            lblDireccion.Text = "Direccion";
+            lblDireccion.Text = "Direccion:";
             // 
             // txtDireccion
             // 
-            txtDireccion.Location = new Point(100, 64);
+            txtDireccion.Location = new Point(27, 128);
             txtDireccion.Name = "txtDireccion";
-            txtDireccion.Size = new Size(168, 23);
+            txtDireccion.Size = new Size(584, 23);
             txtDireccion.TabIndex = 3;
             // 
             // btnRegistrar
             // 
-            btnRegistrar.Location = new Point(43, 118);
+            btnRegistrar.Font = new Font("Segoe UI Semibold", 9.75F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            btnRegistrar.Location = new Point(277, 157);
             btnRegistrar.Name = "btnRegistrar";
-            btnRegistrar.Size = new Size(75, 23);
+            btnRegistrar.Size = new Size(116, 36);
             btnRegistrar.TabIndex = 4;
             btnRegistrar.Text = "Registrar";
             btnRegistrar.UseVisualStyleBackColor = true;
             // 
             // btnModificar
             // 
-            btnModificar.Location = new Point(144, 118);
+            btnModificar.Font = new Font("Segoe UI Semibold", 9.75F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            btnModificar.Location = new Point(495, 157);
             btnModificar.Name = "btnModificar";
-            btnModificar.Size = new Size(75, 23);
+            btnModificar.Size = new Size(116, 36);
             btnModificar.TabIndex = 5;
             btnModificar.Text = "Modificar";
             btnModificar.UseVisualStyleBackColor = true;
             // 
             // btnLimpiar
             // 
-            btnLimpiar.Location = new Point(247, 118);
+            btnLimpiar.Font = new Font("Segoe UI Semibold", 9.75F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            btnLimpiar.Location = new Point(27, 157);
             btnLimpiar.Name = "btnLimpiar";
-            btnLimpiar.Size = new Size(75, 23);
+            btnLimpiar.Size = new Size(116, 36);
             btnLimpiar.TabIndex = 6;
             btnLimpiar.Text = "Limpiar";
             btnLimpiar.UseVisualStyleBackColor = true;
@@ -103,19 +110,44 @@
             dgvDepositos.AllowUserToAddRows = false;
             dgvDepositos.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
             dgvDepositos.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            dgvDepositos.Location = new Point(68, 161);
+            dgvDepositos.Location = new Point(27, 199);
             dgvDepositos.MultiSelect = false;
             dgvDepositos.Name = "dgvDepositos";
             dgvDepositos.ReadOnly = true;
             dgvDepositos.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
-            dgvDepositos.Size = new Size(240, 150);
+            dgvDepositos.Size = new Size(584, 150);
             dgvDepositos.TabIndex = 7;
+            // 
+            // lblTitulo
+            // 
+            lblTitulo.AutoSize = true;
+            lblTitulo.Font = new Font("Segoe UI", 20.25F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            lblTitulo.Location = new Point(172, 9);
+            lblTitulo.Name = "lblTitulo";
+            lblTitulo.Size = new Size(324, 37);
+            lblTitulo.TabIndex = 8;
+            lblTitulo.Text = "GESTION DE DEPOSITOS";
+            // 
+            // btnVolver
+            // 
+            btnVolver.BackColor = Color.IndianRed;
+            btnVolver.Font = new Font("Segoe UI Semibold", 11.25F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            btnVolver.ForeColor = Color.White;
+            btnVolver.Location = new Point(483, 355);
+            btnVolver.Name = "btnVolver";
+            btnVolver.Size = new Size(128, 32);
+            btnVolver.TabIndex = 12;
+            btnVolver.Text = "Volver";
+            btnVolver.UseVisualStyleBackColor = false;
+            btnVolver.Click += btnVolver_Click;
             // 
             // FormDepositos
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(800, 450);
+            ClientSize = new Size(634, 392);
+            Controls.Add(btnVolver);
+            Controls.Add(lblTitulo);
             Controls.Add(dgvDepositos);
             Controls.Add(btnLimpiar);
             Controls.Add(btnModificar);
@@ -124,7 +156,10 @@
             Controls.Add(lblDireccion);
             Controls.Add(txtNombre);
             Controls.Add(lblNombre);
+            MaximizeBox = false;
+            MinimizeBox = false;
             Name = "FormDepositos";
+            StartPosition = FormStartPosition.CenterScreen;
             Text = "FormDepositos";
             ((System.ComponentModel.ISupportInitialize)dgvDepositos).EndInit();
             ResumeLayout(false);
@@ -141,5 +176,7 @@
         private Button btnModificar;
         private Button btnLimpiar;
         private DataGridView dgvDepositos;
+        private Label lblTitulo;
+        private Button btnVolver;
     }
 }

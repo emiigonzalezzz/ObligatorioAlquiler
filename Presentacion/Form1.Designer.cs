@@ -87,6 +87,7 @@
             btnSalir.TabIndex = 10;
             btnSalir.Text = "Salir";
             btnSalir.UseVisualStyleBackColor = false;
+            btnSalir.Click += btnSalir_Click;
             // 
             // btnSolicitudes
             // 
@@ -113,6 +114,7 @@
             btnInventario.TabIndex = 12;
             btnInventario.Text = "Inventario";
             btnInventario.UseVisualStyleBackColor = false;
+            btnInventario.Click += btnInventario_Click;
             // 
             // btnTipos
             // 
@@ -212,6 +214,7 @@
             Controls.Add(btnClientes);
             Controls.Add(lblSubtitulo);
             Controls.Add(lblTitulo);
+            MaximizeBox = false;
             MinimizeBox = false;
             Name = "Form1";
             StartPosition = FormStartPosition.CenterScreen;

@@ -168,14 +168,16 @@ namespace AccesoDatos{
                 }
             }
         }
-        public Equipamiento ObtenerPorId(int id)
-        {
+        public Equipamiento ObtenerPorId(int id){
             using (SqlConnection conexion = ConexionBD.ObtenerConexion()){
                 string consulta = @"
-                    SELECT idEquipamiento, nombre, descripcion, estado,
-                           idTipoEquipamiento, idDeposito
-                    FROM EQUIPAMIENTO
-                    WHERE idEquipamiento = @id";
+            SELECT e.idEquipamiento, e.nombre, e.descripcion, e.estado,e.idTipoEquipamiento, e.idDeposito,i.numeroSerie, i.modelo, i.marca,c.cantidadTotal
+            FROM EQUIPAMIENTO e
+            LEFT JOIN EQUIPO_INDIVIDUALIZABLE i
+            ON e.idEquipamiento = i.idEquipamiento
+            LEFT JOIN EQUIPO_POR_CANTIDAD c
+            ON e.idEquipamiento = c.idEquipamiento
+            WHERE e.idEquipamiento = @id";
                 using (SqlCommand comando = new SqlCommand(consulta, conexion)){
                     comando.Parameters.AddWithValue("@id", id);
                     conexion.Open();
@@ -192,15 +194,19 @@ namespace AccesoDatos{
             List<Equipamiento> lista = new List<Equipamiento>();
             using (SqlConnection conexion = ConexionBD.ObtenerConexion()){
                 string consulta = @"
-                    SELECT idEquipamiento, nombre, descripcion, estado,
-                           idTipoEquipamiento, idDeposito
-                    FROM EQUIPAMIENTO
-                    ORDER BY nombre";
+            SELECT e.idEquipamiento, e.nombre, e.descripcion, e.estado,e.idTipoEquipamiento, e.idDeposito,i.numeroSerie, i.modelo, i.marca,c.cantidadTotal
+            FROM EQUIPAMIENTO e
+            LEFT JOIN EQUIPO_INDIVIDUALIZABLE i
+            ON e.idEquipamiento = i.idEquipamiento
+            LEFT JOIN EQUIPO_POR_CANTIDAD c
+            ON e.idEquipamiento = c.idEquipamiento
+            ORDER BY e.nombre";
                 using (SqlCommand comando = new SqlCommand(consulta, conexion)){
                     conexion.Open();
                     using (SqlDataReader lector = comando.ExecuteReader()){
                         while (lector.Read()){
-                            lista.Add(LeerEquipamiento(lector));
+                            Equipamiento equipo = LeerEquipamiento(lector);
+                            lista.Add(equipo);
                         }
                     }
                 }
@@ -266,7 +272,7 @@ namespace AccesoDatos{
             }
         }
         private Equipamiento LeerEquipamiento(SqlDataReader lector){
-            return new Equipamiento{
+            Equipamiento equipo = new Equipamiento{
                 IdEquipamiento = lector.GetInt32(0),
                 Nombre = lector.GetString(1),
                 Descripcion = lector.IsDBNull(2) ? null : lector.GetString(2),
@@ -274,6 +280,22 @@ namespace AccesoDatos{
                 IdTipoEquipamiento = lector.GetInt32(4),
                 IdDeposito = lector.GetInt32(5)
             };
+            if (!lector.IsDBNull(6)){
+                equipo.Individualizable = new EquipoIndividualizable
+                {
+                    IdEquipamiento = equipo.IdEquipamiento,
+                    NumeroSerie = lector.GetString(6),
+                    Modelo = lector.IsDBNull(7) ? null : lector.GetString(7),
+                    Marca = lector.IsDBNull(8) ? null : lector.GetString(8)
+                };
+            }
+            if (!lector.IsDBNull(9)){
+                equipo.PorCantidad = new EquipoPorCantidad{
+                    IdEquipamiento = equipo.IdEquipamiento,
+                    CantidadTotal = lector.GetInt32(9)
+                };
+            }
+            return equipo;
         }
     }  
 }

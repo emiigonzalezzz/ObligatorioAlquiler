@@ -9,10 +9,12 @@ using System.Text;
 using System.Windows.Forms;
 
 namespace Presentacion{
-    public partial class FormTiposEquipamiento : Form{
+    public partial class FormTiposEquipamiento : Form
+    {
         private ITipoEquipamientoServicio servicio;
         private int idSeleccionado = 0;
-        public FormTiposEquipamiento(){
+        public FormTiposEquipamiento()
+        {
             InitializeComponent();
             servicio = new TipoEquipamientoServicio();
             dgvTipos.ReadOnly = true;
@@ -26,20 +28,26 @@ namespace Presentacion{
             dgvTipos.CellClick += dgvTipos_CellClick;
             CargarTipos();
         }
-        private void CargarTipos(){
-            try{
+        private void CargarTipos()
+        {
+            try
+            {
                 dgvTipos.DataSource = null;
                 dgvTipos.DataSource = servicio.Listar();
                 if (dgvTipos.Columns["IdTipoEquipamiento"] != null)
                     dgvTipos.Columns["IdTipoEquipamiento"].Visible = false;
             }
-            catch (Exception ex){
+            catch (Exception ex)
+            {
                 MessageBox.Show("Error al cargar los tipos: " + ex.Message);
             }
         }
-        private void btnRegistrar_Click(object sender, EventArgs e){
-            try{
-                TipoEquipamiento tipo = new TipoEquipamiento{
+        private void btnRegistrar_Click(object sender, EventArgs e)
+        {
+            try
+            {
+                TipoEquipamiento tipo = new TipoEquipamiento
+                {
                     Nombre = txtNombre.Text.Trim(),
                     Descripcion = txtDescripcion.Text.Trim()
                 };
@@ -48,17 +56,22 @@ namespace Presentacion{
                 LimpiarCampos();
                 CargarTipos();
             }
-            catch (Exception ex){
+            catch (Exception ex)
+            {
                 MessageBox.Show(ex.Message, "Error");
             }
         }
-        private void btnModificar_Click(object sender, EventArgs e){
-            try{
-                if (idSeleccionado == 0){
+        private void btnModificar_Click(object sender, EventArgs e)
+        {
+            try
+            {
+                if (idSeleccionado == 0)
+                {
                     MessageBox.Show("Seleccione un tipo de equipamiento de la lista.");
                     return;
                 }
-                TipoEquipamiento tipo = new TipoEquipamiento{
+                TipoEquipamiento tipo = new TipoEquipamiento
+                {
                     IdTipoEquipamiento = idSeleccionado,
                     Nombre = txtNombre.Text.Trim(),
                     Descripcion = txtDescripcion.Text.Trim()
@@ -68,12 +81,15 @@ namespace Presentacion{
                 LimpiarCampos();
                 CargarTipos();
             }
-            catch (Exception ex){
+            catch (Exception ex)
+            {
                 MessageBox.Show(ex.Message, "Error");
             }
         }
-        private void dgvTipos_CellClick(object sender, DataGridViewCellEventArgs e){
-            if (e.RowIndex >= 0){
+        private void dgvTipos_CellClick(object sender, DataGridViewCellEventArgs e)
+        {
+            if (e.RowIndex >= 0)
+            {
                 DataGridViewRow fila = dgvTipos.Rows[e.RowIndex];
                 idSeleccionado = Convert.ToInt32(
                 fila.Cells["IdTipoEquipamiento"].Value);
@@ -83,15 +99,22 @@ namespace Presentacion{
                 fila.Cells["Descripcion"].Value);
             }
         }
-        private void btnLimpiar_Click(object sender, EventArgs e){
+        private void btnLimpiar_Click(object sender, EventArgs e)
+        {
             LimpiarCampos();
         }
-        private void LimpiarCampos(){
+        private void LimpiarCampos()
+        {
             txtNombre.Clear();
             txtDescripcion.Clear();
             idSeleccionado = 0;
             dgvTipos.ClearSelection();
             txtNombre.Focus();
+        }
+
+        private void btnVolver_Click(object sender, EventArgs e)
+        {
+            this.Close();
         }
     }
 }

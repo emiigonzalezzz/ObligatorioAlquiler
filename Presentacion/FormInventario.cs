@@ -8,11 +8,11 @@ using System.Drawing;
 using System.Text;
 using System.Windows.Forms;
 
-namespace Presentacion
-{
+namespace Presentacion{
     public partial class FormInventario : Form
     {
         private IInventarioServicio servicio;
+        private bool cargandoDesplegables = false;
         public FormInventario()
         {
             InitializeComponent();
@@ -22,20 +22,33 @@ namespace Presentacion
         }
         private void CargarDesplegables()
         {
+            cargandoDesplegables = true;
             try
             {
                 TipoEquipamientoServicio servicioTipos = new TipoEquipamientoServicio();
-                cmbTipo.DataSource = servicioTipos.Listar();
                 cmbTipo.DisplayMember = "Nombre";
                 cmbTipo.ValueMember = "IdTipoEquipamiento";
+                cmbTipo.DataSource = servicioTipos.Listar();
                 DepositoServicio servicioDepositos = new DepositoServicio();
-                cmbDeposito.DataSource = servicioDepositos.Listar();
                 cmbDeposito.DisplayMember = "Nombre";
                 cmbDeposito.ValueMember = "IdDeposito";
+                cmbDeposito.DataSource = servicioDepositos.Listar();
+                cmbEstado.Items.Clear();
+                cmbEstado.Items.Add("Disponible");
+                cmbEstado.Items.Add("Reservado");
+                cmbEstado.Items.Add("En preparación");
+                cmbEstado.Items.Add("Alquilado");
+                cmbEstado.Items.Add("En mantenimiento");
+                cmbEstado.Items.Add("Fuera de servicio");
+                cmbEstado.SelectedIndex = 0;
             }
             catch (Exception ex)
             {
                 MessageBox.Show("Error al cargar los datos: " + ex.Message);
+            }
+            finally
+            {
+                cargandoDesplegables = false;
             }
         }
         private void CargarInventario()
@@ -86,10 +99,21 @@ namespace Presentacion
                 MessageBox.Show("Error al cambiar el estado: " + ex.Message);
             }
         }
-
         private void cmbDeposito_SelectedIndexChanged(object sender, EventArgs e)
         {
+            if (cargandoDesplegables)
+                return;
             CargarInventario();
+
+        }
+        private void cmbTipo_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            if (cargandoDesplegables)
+                return;
+            CargarInventario();
+        }
+        private void btnVolver_Click(object sender, EventArgs e){
+            this.Close();
         }
     }
 }

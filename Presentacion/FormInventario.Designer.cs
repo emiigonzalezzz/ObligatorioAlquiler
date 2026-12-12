@@ -91,6 +91,7 @@
             cmbTipo.Name = "cmbTipo";
             cmbTipo.Size = new Size(630, 23);
             cmbTipo.TabIndex = 4;
+            cmbTipo.SelectedIndexChanged += cmbTipo_SelectedIndexChanged;
             // 
             // btnCambiarEstado
             // 
@@ -101,6 +102,7 @@
             btnCambiarEstado.TabIndex = 5;
             btnCambiarEstado.Text = "Cambiar estado";
             btnCambiarEstado.UseVisualStyleBackColor = true;
+            btnCambiarEstado.Click += btnCambiarEstado_Click;
             // 
             // dgvInventario
             // 
@@ -158,6 +160,7 @@
             btnVolver.TabIndex = 11;
             btnVolver.Text = "Volver";
             btnVolver.UseVisualStyleBackColor = false;
+            btnVolver.Click += btnVolver_Click;
             // 
             // lblListadoInventario
             // 
@@ -186,6 +189,8 @@
             Controls.Add(cmbDeposito);
             Controls.Add(lblDeposito);
             Controls.Add(lblTitulo);
+            MaximizeBox = false;
+            MinimizeBox = false;
             Name = "FormInventario";
             StartPosition = FormStartPosition.CenterScreen;
             Text = "Gestion de inventario";

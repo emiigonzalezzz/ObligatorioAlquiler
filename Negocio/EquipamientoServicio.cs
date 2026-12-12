@@ -24,9 +24,22 @@ namespace Negocio{
             return repo.AgregarCompleto(equipo,individualizable,porCantidad);
         }
         public void Modificar(Equipamiento equipo){
-        if (equipo == null || equipo.IdEquipamiento <= 0) throw new ReglaNegocioException("El equipamiento no es válido.");
-        ValidarEquipo(equipo);
-        repositorio.Modificar(equipo);
+            if (equipo == null || equipo.IdEquipamiento <= 0) throw new ReglaNegocioException("El equipamiento no es válido.");
+            ValidarEquipo(equipo);
+            repositorio.Modificar(equipo);
+        }
+        public void ModificarCompleto(
+        Equipamiento equipo,
+        EquipoIndividualizable individualizable,
+        EquipoPorCantidad porCantidad){
+        if (equipo == null || equipo.IdEquipamiento <= 0)
+            throw new ReglaNegocioException("El equipamiento no es válido.");
+            ValidarEquipo(equipo);
+            if (individualizable == null && porCantidad == null)
+                throw new ReglaNegocioException("Debe seleccionar el tipo de equipo.");
+            if (individualizable != null && porCantidad != null)
+                throw new ReglaNegocioException("Seleccione un solo tipo de equipo.");
+            repositorio.ModificarCompleto(equipo, individualizable, porCantidad);
         }
         public Equipamiento ObtenerPorId(int id){
         if (id <= 0) throw new ReglaNegocioException("El identificador no es válido.");

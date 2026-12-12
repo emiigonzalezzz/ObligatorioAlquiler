@@ -10,5 +10,7 @@ namespace Entidades{
         public string Estado { get; set; }
         public int IdTipoEquipamiento { get; set; }
         public int IdDeposito { get; set; }
+        public EquipoIndividualizable Individualizable { get; set; }
+        public EquipoPorCantidad PorCantidad { get; set; }
     }
 }

@@ -35,5 +35,16 @@ namespace Presentacion
             FormEquipamiento formulario = new FormEquipamiento();
             formulario.ShowDialog();
         }
+
+        private void btnInventario_Click(object sender, EventArgs e)
+        {
+            FormInventario formulario = new FormInventario();
+            formulario.ShowDialog();
+        }
+
+        private void btnSalir_Click(object sender, EventArgs e)
+        {
+            Application.Exit();
+        }
     }
 }
