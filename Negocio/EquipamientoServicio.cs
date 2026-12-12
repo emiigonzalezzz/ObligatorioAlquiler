@@ -14,6 +14,15 @@ namespace Negocio{
         ValidarEquipo(equipo);
         return repositorio.Agregar(equipo);
         }
+        public int RegistrarCompleto(Equipamiento equipo,EquipoIndividualizable individualizable,EquipoPorCantidad porCantidad){
+            ValidarEquipo(equipo);
+            if (individualizable == null && porCantidad == null)
+            throw new ReglaNegocioException("Debe seleccionar el tipo de equipo.");
+            if (individualizable != null && porCantidad != null)
+            throw new ReglaNegocioException("Seleccione un solo tipo de equipo.");
+            EquipamientoRepositorio repo = new EquipamientoRepositorio();
+            return repo.AgregarCompleto(equipo,individualizable,porCantidad);
+        }
         public void Modificar(Equipamiento equipo){
         if (equipo == null || equipo.IdEquipamiento <= 0) throw new ReglaNegocioException("El equipamiento no es válido.");
         ValidarEquipo(equipo);
@@ -32,17 +41,11 @@ namespace Negocio{
         if (equipo.Nombre.Length > 100) throw new ReglaNegocioException("El nombre no puede superar los 100 caracteres.");
         if (equipo.Descripcion != null && equipo.Descripcion.Length > 500) throw new ReglaNegocioException("La descripción no puede superar los 500 caracteres.");
         if (string.IsNullOrWhiteSpace(equipo.Estado)) throw new ReglaNegocioException("Debe seleccionar un estado.");
-        string[] estadosPermitidos ={
-                "Disponible",
-                "Reservado",
-                "En preparación",
-                "Alquilado",
-                "En mantenimiento",
-                "Fuera de servicio"
+        string[] estadosPermitidos ={"Disponible","Reservado","En preparación","Alquilado","En mantenimiento","Fuera de servicio"
             };
-            if (Array.IndexOf(estadosPermitidos, equipo.Estado) == -1) throw new ReglaNegocioException("El estado seleccionado no es válido.");
-            if (equipo.IdTipoEquipamiento <= 0) throw new ReglaNegocioException("Debe seleccionar un tipo de equipamiento.");
-            if (equipo.IdDeposito <= 0) throw new ReglaNegocioException("Debe seleccionar un depósito.");
+        if (Array.IndexOf(estadosPermitidos, equipo.Estado) == -1) throw new ReglaNegocioException("El estado seleccionado no es válido.");
+        if (equipo.IdTipoEquipamiento <= 0) throw new ReglaNegocioException("Debe seleccionar un tipo de equipamiento.");
+        if (equipo.IdDeposito <= 0) throw new ReglaNegocioException("Debe seleccionar un depósito.");
         }
     }
 }

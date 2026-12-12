@@ -39,16 +39,16 @@
             lblEstado = new Label();
             cmbEstado = new ComboBox();
             grpTipoEquipo = new GroupBox();
-            rbIndividualizable = new RadioButton();
-            rbPorCantidad = new RadioButton();
-            lblNumeroSerie = new Label();
-            lblMarca = new Label();
-            lblModelo = new Label();
-            txtModelo = new TextBox();
-            txtNumeroSerie = new TextBox();
-            textBox3 = new TextBox();
-            nudCantidad = new NumericUpDown();
             lblCantidad = new Label();
+            nudCantidad = new NumericUpDown();
+            txtNumeroSerie = new TextBox();
+            txtMarca = new TextBox();
+            txtModelo = new TextBox();
+            lblModelo = new Label();
+            lblMarca = new Label();
+            lblNumeroSerie = new Label();
+            rbPorCantidad = new RadioButton();
+            rbIndividualizable = new RadioButton();
             btnLimpiar = new Button();
             btnModificar = new Button();
             btnRegistrar = new Button();
@@ -150,8 +150,8 @@
             // 
             grpTipoEquipo.Controls.Add(lblCantidad);
             grpTipoEquipo.Controls.Add(nudCantidad);
-            grpTipoEquipo.Controls.Add(textBox3);
             grpTipoEquipo.Controls.Add(txtNumeroSerie);
+            grpTipoEquipo.Controls.Add(txtMarca);
             grpTipoEquipo.Controls.Add(txtModelo);
             grpTipoEquipo.Controls.Add(lblModelo);
             grpTipoEquipo.Controls.Add(lblMarca);
@@ -165,16 +165,70 @@
             grpTipoEquipo.TabStop = false;
             grpTipoEquipo.Text = "Datos específicos del equipo";
             // 
-            // rbIndividualizable
+            // lblCantidad
             // 
-            rbIndividualizable.AutoSize = true;
-            rbIndividualizable.Location = new Point(7, 22);
-            rbIndividualizable.Name = "rbIndividualizable";
-            rbIndividualizable.Size = new Size(107, 19);
-            rbIndividualizable.TabIndex = 0;
-            rbIndividualizable.TabStop = true;
-            rbIndividualizable.Text = "Individualizable";
-            rbIndividualizable.UseVisualStyleBackColor = true;
+            lblCantidad.AutoSize = true;
+            lblCantidad.Location = new Point(7, 144);
+            lblCantidad.Name = "lblCantidad";
+            lblCantidad.Size = new Size(85, 15);
+            lblCantidad.TabIndex = 9;
+            lblCantidad.Text = "Cantidad total:";
+            // 
+            // nudCantidad
+            // 
+            nudCantidad.Location = new Point(98, 142);
+            nudCantidad.Maximum = new decimal(new int[] { 100000, 0, 0, 0 });
+            nudCantidad.Name = "nudCantidad";
+            nudCantidad.Size = new Size(120, 23);
+            nudCantidad.TabIndex = 8;
+            // 
+            // txtNumeroSerie
+            // 
+            txtNumeroSerie.Location = new Point(110, 49);
+            txtNumeroSerie.Name = "txtNumeroSerie";
+            txtNumeroSerie.Size = new Size(100, 23);
+            txtNumeroSerie.TabIndex = 7;
+            // 
+            // txtMarca
+            // 
+            txtMarca.Location = new Point(56, 82);
+            txtMarca.Name = "txtMarca";
+            txtMarca.Size = new Size(100, 23);
+            txtMarca.TabIndex = 6;
+            // 
+            // txtModelo
+            // 
+            txtModelo.Location = new Point(64, 113);
+            txtModelo.Name = "txtModelo";
+            txtModelo.Size = new Size(100, 23);
+            txtModelo.TabIndex = 5;
+            // 
+            // lblModelo
+            // 
+            lblModelo.AutoSize = true;
+            lblModelo.Location = new Point(7, 116);
+            lblModelo.Name = "lblModelo";
+            lblModelo.Size = new Size(51, 15);
+            lblModelo.TabIndex = 4;
+            lblModelo.Text = "Modelo:";
+            // 
+            // lblMarca
+            // 
+            lblMarca.AutoSize = true;
+            lblMarca.Location = new Point(7, 85);
+            lblMarca.Name = "lblMarca";
+            lblMarca.Size = new Size(43, 15);
+            lblMarca.TabIndex = 3;
+            lblMarca.Text = "Marca:";
+            // 
+            // lblNumeroSerie
+            // 
+            lblNumeroSerie.AutoSize = true;
+            lblNumeroSerie.Location = new Point(7, 52);
+            lblNumeroSerie.Name = "lblNumeroSerie";
+            lblNumeroSerie.Size = new Size(97, 15);
+            lblNumeroSerie.TabIndex = 2;
+            lblNumeroSerie.Text = "Numero de serie:";
             // 
             // rbPorCantidad
             // 
@@ -187,70 +241,16 @@
             rbPorCantidad.Text = "Por cantidad";
             rbPorCantidad.UseVisualStyleBackColor = true;
             // 
-            // lblNumeroSerie
+            // rbIndividualizable
             // 
-            lblNumeroSerie.AutoSize = true;
-            lblNumeroSerie.Location = new Point(7, 52);
-            lblNumeroSerie.Name = "lblNumeroSerie";
-            lblNumeroSerie.Size = new Size(97, 15);
-            lblNumeroSerie.TabIndex = 2;
-            lblNumeroSerie.Text = "Numero de serie:";
-            // 
-            // lblMarca
-            // 
-            lblMarca.AutoSize = true;
-            lblMarca.Location = new Point(7, 85);
-            lblMarca.Name = "lblMarca";
-            lblMarca.Size = new Size(43, 15);
-            lblMarca.TabIndex = 3;
-            lblMarca.Text = "Marca:";
-            // 
-            // lblModelo
-            // 
-            lblModelo.AutoSize = true;
-            lblModelo.Location = new Point(7, 116);
-            lblModelo.Name = "lblModelo";
-            lblModelo.Size = new Size(51, 15);
-            lblModelo.TabIndex = 4;
-            lblModelo.Text = "Modelo:";
-            // 
-            // txtModelo
-            // 
-            txtModelo.Location = new Point(64, 113);
-            txtModelo.Name = "txtModelo";
-            txtModelo.Size = new Size(100, 23);
-            txtModelo.TabIndex = 5;
-            // 
-            // txtNumeroSerie
-            // 
-            txtNumeroSerie.Location = new Point(56, 82);
-            txtNumeroSerie.Name = "txtNumeroSerie";
-            txtNumeroSerie.Size = new Size(100, 23);
-            txtNumeroSerie.TabIndex = 6;
-            // 
-            // textBox3
-            // 
-            textBox3.Location = new Point(110, 49);
-            textBox3.Name = "textBox3";
-            textBox3.Size = new Size(100, 23);
-            textBox3.TabIndex = 7;
-            // 
-            // nudCantidad
-            // 
-            nudCantidad.Location = new Point(98, 142);
-            nudCantidad.Maximum = new decimal(new int[] { 100000, 0, 0, 0 });
-            nudCantidad.Name = "nudCantidad";
-            nudCantidad.Size = new Size(120, 23);
-            nudCantidad.TabIndex = 8;
-            // 
-            // lblCantidad
-            // 
-            lblCantidad.AutoSize = true;
-            lblCantidad.Location = new Point(7, 144);
-            lblCantidad.Name = "lblCantidad";
-            lblCantidad.Size = new Size(85, 15);
-            lblCantidad.TabIndex = 9;
-            lblCantidad.Text = "Cantidad total:";
+            rbIndividualizable.AutoSize = true;
+            rbIndividualizable.Location = new Point(7, 22);
+            rbIndividualizable.Name = "rbIndividualizable";
+            rbIndividualizable.Size = new Size(107, 19);
+            rbIndividualizable.TabIndex = 0;
+            rbIndividualizable.TabStop = true;
+            rbIndividualizable.Text = "Individualizable";
+            rbIndividualizable.UseVisualStyleBackColor = true;
             // 
             // btnLimpiar
             // 
@@ -278,6 +278,7 @@
             btnRegistrar.TabIndex = 18;
             btnRegistrar.Text = "Registrar";
             btnRegistrar.UseVisualStyleBackColor = true;
+            btnRegistrar.Click += btnRegistrar_Click;
             // 
             // dgvEquipamiento
             // 
@@ -335,8 +336,8 @@
         private GroupBox grpTipoEquipo;
         private Label lblCantidad;
         private NumericUpDown nudCantidad;
-        private TextBox textBox3;
         private TextBox txtNumeroSerie;
+        private TextBox txtMarca;
         private TextBox txtModelo;
         private Label lblModelo;
         private Label lblMarca;

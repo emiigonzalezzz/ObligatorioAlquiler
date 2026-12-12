@@ -28,12 +28,210 @@
         /// </summary>
         private void InitializeComponent()
         {
-            components = new System.ComponentModel.Container();
+            lblTitulo = new Label();
+            lblSubtitulo = new Label();
+            btnClientes = new Button();
+            btnSalir = new Button();
+            btnSolicitudes = new Button();
+            btnInventario = new Button();
+            btnTipos = new Button();
+            btnDepositos = new Button();
+            btnDevoluciones = new Button();
+            btnContrataciones = new Button();
+            btnReportes = new Button();
+            btnEquipamiento = new Button();
+            SuspendLayout();
+            // 
+            // lblTitulo
+            // 
+            lblTitulo.Font = new Font("Segoe UI", 15.75F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            lblTitulo.Location = new Point(146, 9);
+            lblTitulo.Name = "lblTitulo";
+            lblTitulo.Size = new Size(500, 55);
+            lblTitulo.TabIndex = 0;
+            lblTitulo.Text = "SISTEMA DE GESTION DE ALQUILERES";
+            lblTitulo.TextAlign = ContentAlignment.MiddleCenter;
+            // 
+            // lblSubtitulo
+            // 
+            lblSubtitulo.Font = new Font("Segoe UI", 9.75F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            lblSubtitulo.Location = new Point(242, 64);
+            lblSubtitulo.Name = "lblSubtitulo";
+            lblSubtitulo.Size = new Size(307, 23);
+            lblSubtitulo.TabIndex = 1;
+            lblSubtitulo.Text = "Administracion de equipamiento audiovisual";
+            lblSubtitulo.TextAlign = ContentAlignment.MiddleCenter;
+            lblSubtitulo.Click += label1_Click;
+            // 
+            // btnClientes
+            // 
+            btnClientes.BackColor = Color.SteelBlue;
+            btnClientes.FlatStyle = FlatStyle.Flat;
+            btnClientes.Font = new Font("Segoe UI", 11.25F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            btnClientes.ForeColor = Color.White;
+            btnClientes.Location = new Point(104, 113);
+            btnClientes.Name = "btnClientes";
+            btnClientes.Size = new Size(235, 33);
+            btnClientes.TabIndex = 2;
+            btnClientes.Text = "Clientes";
+            btnClientes.UseVisualStyleBackColor = false;
+            btnClientes.Click += btnClientes_Click;
+            // 
+            // btnSalir
+            // 
+            btnSalir.BackColor = Color.IndianRed;
+            btnSalir.ForeColor = Color.White;
+            btnSalir.Location = new Point(229, 359);
+            btnSalir.Name = "btnSalir";
+            btnSalir.Size = new Size(320, 40);
+            btnSalir.TabIndex = 10;
+            btnSalir.Text = "Salir";
+            btnSalir.UseVisualStyleBackColor = false;
+            // 
+            // btnSolicitudes
+            // 
+            btnSolicitudes.BackColor = Color.SteelBlue;
+            btnSolicitudes.FlatStyle = FlatStyle.Flat;
+            btnSolicitudes.Font = new Font("Segoe UI", 11.25F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            btnSolicitudes.ForeColor = Color.White;
+            btnSolicitudes.Location = new Point(104, 162);
+            btnSolicitudes.Name = "btnSolicitudes";
+            btnSolicitudes.Size = new Size(235, 33);
+            btnSolicitudes.TabIndex = 11;
+            btnSolicitudes.Text = "Solicitudes";
+            btnSolicitudes.UseVisualStyleBackColor = false;
+            // 
+            // btnInventario
+            // 
+            btnInventario.BackColor = Color.SteelBlue;
+            btnInventario.FlatStyle = FlatStyle.Flat;
+            btnInventario.Font = new Font("Segoe UI", 11.25F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            btnInventario.ForeColor = Color.White;
+            btnInventario.Location = new Point(426, 115);
+            btnInventario.Name = "btnInventario";
+            btnInventario.Size = new Size(235, 31);
+            btnInventario.TabIndex = 12;
+            btnInventario.Text = "Inventario";
+            btnInventario.UseVisualStyleBackColor = false;
+            // 
+            // btnTipos
+            // 
+            btnTipos.BackColor = Color.SteelBlue;
+            btnTipos.FlatStyle = FlatStyle.Flat;
+            btnTipos.Font = new Font("Segoe UI", 11.25F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            btnTipos.ForeColor = Color.White;
+            btnTipos.Location = new Point(104, 211);
+            btnTipos.Name = "btnTipos";
+            btnTipos.Size = new Size(235, 33);
+            btnTipos.TabIndex = 13;
+            btnTipos.Text = "Tipos de equipamiento";
+            btnTipos.UseVisualStyleBackColor = false;
+            btnTipos.Click += btnTipos_Click;
+            // 
+            // btnDepositos
+            // 
+            btnDepositos.BackColor = Color.SteelBlue;
+            btnDepositos.FlatStyle = FlatStyle.Flat;
+            btnDepositos.Font = new Font("Segoe UI", 11.25F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            btnDepositos.ForeColor = Color.White;
+            btnDepositos.Location = new Point(426, 163);
+            btnDepositos.Name = "btnDepositos";
+            btnDepositos.Size = new Size(235, 31);
+            btnDepositos.TabIndex = 14;
+            btnDepositos.Text = "Depositos";
+            btnDepositos.UseVisualStyleBackColor = false;
+            btnDepositos.Click += btnDepositos_Click;
+            // 
+            // btnDevoluciones
+            // 
+            btnDevoluciones.BackColor = Color.SteelBlue;
+            btnDevoluciones.FlatStyle = FlatStyle.Flat;
+            btnDevoluciones.Font = new Font("Segoe UI", 11.25F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            btnDevoluciones.ForeColor = Color.White;
+            btnDevoluciones.Location = new Point(104, 259);
+            btnDevoluciones.Name = "btnDevoluciones";
+            btnDevoluciones.Size = new Size(235, 33);
+            btnDevoluciones.TabIndex = 15;
+            btnDevoluciones.Text = "Devoluciones y pagos";
+            btnDevoluciones.UseVisualStyleBackColor = false;
+            // 
+            // btnContrataciones
+            // 
+            btnContrataciones.BackColor = Color.SteelBlue;
+            btnContrataciones.FlatStyle = FlatStyle.Flat;
+            btnContrataciones.Font = new Font("Segoe UI", 11.25F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            btnContrataciones.ForeColor = Color.White;
+            btnContrataciones.Location = new Point(426, 211);
+            btnContrataciones.Name = "btnContrataciones";
+            btnContrataciones.Size = new Size(235, 33);
+            btnContrataciones.TabIndex = 16;
+            btnContrataciones.Text = "Contrataciones";
+            btnContrataciones.UseVisualStyleBackColor = false;
+            // 
+            // btnReportes
+            // 
+            btnReportes.BackColor = Color.SteelBlue;
+            btnReportes.FlatStyle = FlatStyle.Flat;
+            btnReportes.Font = new Font("Segoe UI", 11.25F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            btnReportes.ForeColor = Color.White;
+            btnReportes.Location = new Point(426, 259);
+            btnReportes.Name = "btnReportes";
+            btnReportes.Size = new Size(235, 33);
+            btnReportes.TabIndex = 17;
+            btnReportes.Text = "Reportes";
+            btnReportes.UseVisualStyleBackColor = false;
+            // 
+            // btnEquipamiento
+            // 
+            btnEquipamiento.BackColor = Color.SteelBlue;
+            btnEquipamiento.FlatStyle = FlatStyle.Flat;
+            btnEquipamiento.Font = new Font("Segoe UI", 11.25F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            btnEquipamiento.ForeColor = Color.White;
+            btnEquipamiento.Location = new Point(272, 309);
+            btnEquipamiento.Name = "btnEquipamiento";
+            btnEquipamiento.Size = new Size(235, 33);
+            btnEquipamiento.TabIndex = 18;
+            btnEquipamiento.Text = "Equipamiento";
+            btnEquipamiento.UseVisualStyleBackColor = false;
+            btnEquipamiento.Click += btnEquipamiento_Click;
+            // 
+            // Form1
+            // 
+            AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(800, 450);
-            Text = "Form1";
+            ClientSize = new Size(784, 411);
+            Controls.Add(btnEquipamiento);
+            Controls.Add(btnReportes);
+            Controls.Add(btnContrataciones);
+            Controls.Add(btnDevoluciones);
+            Controls.Add(btnDepositos);
+            Controls.Add(btnTipos);
+            Controls.Add(btnInventario);
+            Controls.Add(btnSolicitudes);
+            Controls.Add(btnSalir);
+            Controls.Add(btnClientes);
+            Controls.Add(lblSubtitulo);
+            Controls.Add(lblTitulo);
+            MinimizeBox = false;
+            Name = "Form1";
+            StartPosition = FormStartPosition.CenterScreen;
+            Text = "Sistema de Gestion de Alquileres";
+            ResumeLayout(false);
         }
 
         #endregion
+
+        private Label lblTitulo;
+        private Label lblSubtitulo;
+        private Button btnClientes;
+        private Button btnSalir;
+        private Button btnSolicitudes;
+        private Button btnInventario;
+        private Button btnTipos;
+        private Button btnDepositos;
+        private Button btnDevoluciones;
+        private Button btnContrataciones;
+        private Button btnReportes;
+        private Button btnEquipamiento;
     }
 }
