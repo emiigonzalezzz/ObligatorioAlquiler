@@ -46,5 +46,22 @@ namespace Presentacion
         {
             Application.Exit();
         }
+        private void btnSolicitudes_Click(object sender, EventArgs e)
+        {
+            FormSolicitudes formulario = new FormSolicitudes();
+            formulario.ShowDialog();
+        }
+
+        private void btnContrataciones_Click(object sender, EventArgs e)
+        {
+            FormContrataciones formulario = new FormContrataciones();
+            formulario.ShowDialog();
+        }
+
+        private void btnDetalleSolicitud_Click(object sender, EventArgs e)
+        {
+            FormDetalleSolicitud formulario = new FormDetalleSolicitud();
+            formulario.ShowDialog();
+        }
     }
 }

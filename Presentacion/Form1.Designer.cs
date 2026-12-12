@@ -40,6 +40,7 @@
             btnContrataciones = new Button();
             btnReportes = new Button();
             btnEquipamiento = new Button();
+            btnDetalleSolicitud = new Button();
             SuspendLayout();
             // 
             // lblTitulo
@@ -101,6 +102,7 @@
             btnSolicitudes.TabIndex = 11;
             btnSolicitudes.Text = "Solicitudes";
             btnSolicitudes.UseVisualStyleBackColor = false;
+            btnSolicitudes.Click += btnSolicitudes_Click;
             // 
             // btnInventario
             // 
@@ -169,6 +171,7 @@
             btnContrataciones.TabIndex = 16;
             btnContrataciones.Text = "Contrataciones";
             btnContrataciones.UseVisualStyleBackColor = false;
+            btnContrataciones.Click += btnContrataciones_Click;
             // 
             // btnReportes
             // 
@@ -189,7 +192,7 @@
             btnEquipamiento.FlatStyle = FlatStyle.Flat;
             btnEquipamiento.Font = new Font("Segoe UI", 11.25F, FontStyle.Bold, GraphicsUnit.Point, 0);
             btnEquipamiento.ForeColor = Color.White;
-            btnEquipamiento.Location = new Point(272, 309);
+            btnEquipamiento.Location = new Point(104, 309);
             btnEquipamiento.Name = "btnEquipamiento";
             btnEquipamiento.Size = new Size(235, 33);
             btnEquipamiento.TabIndex = 18;
@@ -197,11 +200,26 @@
             btnEquipamiento.UseVisualStyleBackColor = false;
             btnEquipamiento.Click += btnEquipamiento_Click;
             // 
+            // btnDetalleSolicitud
+            // 
+            btnDetalleSolicitud.BackColor = Color.SteelBlue;
+            btnDetalleSolicitud.FlatStyle = FlatStyle.Flat;
+            btnDetalleSolicitud.Font = new Font("Segoe UI", 11.25F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            btnDetalleSolicitud.ForeColor = Color.White;
+            btnDetalleSolicitud.Location = new Point(426, 309);
+            btnDetalleSolicitud.Name = "btnDetalleSolicitud";
+            btnDetalleSolicitud.Size = new Size(235, 33);
+            btnDetalleSolicitud.TabIndex = 19;
+            btnDetalleSolicitud.Text = "Detalle de solicitud";
+            btnDetalleSolicitud.UseVisualStyleBackColor = false;
+            btnDetalleSolicitud.Click += btnDetalleSolicitud_Click;
+            // 
             // Form1
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(784, 411);
+            Controls.Add(btnDetalleSolicitud);
             Controls.Add(btnEquipamiento);
             Controls.Add(btnReportes);
             Controls.Add(btnContrataciones);
@@ -236,5 +254,6 @@
         private Button btnContrataciones;
         private Button btnReportes;
         private Button btnEquipamiento;
+        private Button btnDetalleSolicitud;
     }
 }
