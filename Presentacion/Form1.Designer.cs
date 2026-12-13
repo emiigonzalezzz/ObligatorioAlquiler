@@ -42,6 +42,7 @@
             btnEquipamiento = new Button();
             btnDetalleSolicitud = new Button();
             btnPreparaciones = new Button();
+            btnEntregas = new Button();
             SuspendLayout();
             // 
             // lblTitulo
@@ -228,11 +229,25 @@
             btnPreparaciones.Text = "Preparaciones";
             btnPreparaciones.UseVisualStyleBackColor = false;
             // 
+            // btnEntregas
+            // 
+            btnEntregas.BackColor = Color.SteelBlue;
+            btnEntregas.FlatStyle = FlatStyle.Flat;
+            btnEntregas.Font = new Font("Segoe UI", 11.25F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            btnEntregas.ForeColor = Color.White;
+            btnEntregas.Location = new Point(537, 294);
+            btnEntregas.Name = "btnEntregas";
+            btnEntregas.Size = new Size(235, 33);
+            btnEntregas.TabIndex = 21;
+            btnEntregas.Text = "Entregas";
+            btnEntregas.UseVisualStyleBackColor = false;
+            // 
             // Form1
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(784, 411);
+            Controls.Add(btnEntregas);
             Controls.Add(btnPreparaciones);
             Controls.Add(btnDetalleSolicitud);
             Controls.Add(btnEquipamiento);
@@ -271,5 +286,6 @@
         private Button btnEquipamiento;
         private Button btnDetalleSolicitud;
         private Button btnPreparaciones;
+        private Button btnEntregas;
     }
 }
