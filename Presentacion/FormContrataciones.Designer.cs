@@ -53,6 +53,7 @@
             btnAgregarDetalle = new Button();
             dgvDetallesContratacion = new DataGridView();
             btnQuitarDetalle = new Button();
+            btnSustituirEquipo = new Button();
             ((System.ComponentModel.ISupportInitialize)dgvContrataciones).BeginInit();
             ((System.ComponentModel.ISupportInitialize)nudCantidad).BeginInit();
             ((System.ComponentModel.ISupportInitialize)dgvDetallesContratacion).BeginInit();
@@ -303,11 +304,24 @@
             btnQuitarDetalle.UseVisualStyleBackColor = true;
             btnQuitarDetalle.Click += btnQuitarDetalle_Click;
             // 
+            // btnSustituirEquipo
+            // 
+            btnSustituirEquipo.BackColor = Color.SteelBlue;
+            btnSustituirEquipo.Font = new Font("Segoe UI Semibold", 11.25F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            btnSustituirEquipo.ForeColor = Color.White;
+            btnSustituirEquipo.Location = new Point(671, 12);
+            btnSustituirEquipo.Name = "btnSustituirEquipo";
+            btnSustituirEquipo.Size = new Size(128, 29);
+            btnSustituirEquipo.TabIndex = 46;
+            btnSustituirEquipo.Text = "Sustituir equipo";
+            btnSustituirEquipo.UseVisualStyleBackColor = false;
+            // 
             // FormContrataciones
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(938, 387);
+            Controls.Add(btnSustituirEquipo);
             Controls.Add(btnQuitarDetalle);
             Controls.Add(dgvDetallesContratacion);
             Controls.Add(btnAgregarDetalle);
@@ -371,7 +385,7 @@
         private ComboBox cmbTarifa;
         private Button btnAgregarDetalle;
         private DataGridView dgvDetallesContratacion;
-        private Button button1;
+        private Button btnSustituirEquipo;
         private Button btnQuitarDetalle;
     }
 }

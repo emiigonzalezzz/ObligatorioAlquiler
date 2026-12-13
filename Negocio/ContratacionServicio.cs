@@ -26,6 +26,18 @@ namespace Negocio{
             contratacion.EstadoContratacion = "Aceptada";
             repositorio.AceptarSolicitud(contratacion);
         }
+        public void AceptarSolicitudCompleta(
+        Contratacion contratacion,
+        List<DetalleContratacion> detalles,
+        List<ReservaEquipo> reservas){
+            if (contratacion == null)throw new ReglaNegocioException("La contratación es obligatoria.");
+            if (contratacion.IdSolicitud <= 0)throw new ReglaNegocioException("Debe seleccionar una solicitud.");
+            if (contratacion.FechaFinAlquiler < contratacion.FechaInicioAlquiler)
+            if (detalles == null || detalles.Count == 0)throw new ReglaNegocioException("Debe agregar al menos un equipamiento.");
+            if (reservas == null)throw new ReglaNegocioException("La lista de reservas es obligatoria.");
+            contratacion.EstadoContratacion = "Aceptada";
+            repositorio.AceptarSolicitudCompleta(contratacion, detalles, reservas);
+        }
         public void Cancelar(Contratacion contratacion){
             if (contratacion == null)throw new ReglaNegocioException("Debe seleccionar una contratación.");
             if (contratacion.IdContratacion <= 0)throw new ReglaNegocioException("La contratación seleccionada no es válida.");

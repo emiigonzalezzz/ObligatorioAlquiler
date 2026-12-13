@@ -5,6 +5,7 @@ namespace Presentacion
         public Form1()
         {
             InitializeComponent();
+            btnPreparaciones.Click += btnPreparaciones_Click;
         }
 
         private void label1_Click(object sender, EventArgs e)
@@ -61,6 +62,10 @@ namespace Presentacion
         private void btnDetalleSolicitud_Click(object sender, EventArgs e)
         {
             FormDetalleSolicitud formulario = new FormDetalleSolicitud();
+            formulario.ShowDialog();
+        }
+        private void btnPreparaciones_Click(object sender, EventArgs e){
+            FormPreparacion formulario = new FormPreparacion();
             formulario.ShowDialog();
         }
     }

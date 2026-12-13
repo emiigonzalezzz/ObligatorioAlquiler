@@ -12,11 +12,13 @@ namespace Presentacion{
     public partial class FormContrataciones : Form{
         private ContratacionServicio servicio = new ContratacionServicio();
         private DetalleContratacionServicio servicioDetalles = new DetalleContratacionServicio();
+        private ReservaEquipoServicio servicioReservas = new ReservaEquipoServicio();
         private TarifaServicio servicioTarifas = new TarifaServicio();
         private DetalleSolicitudServicio servicioDetalleSolicitud = new DetalleSolicitudServicio();
         private DataTable tablaDetalles;
         public FormContrataciones(){
             InitializeComponent();
+            btnSustituirEquipo.Click += btnSustituirEquipo_Click;
             CargarSolicitudes();
             CargarEstados();
             CargarContrataciones();
@@ -122,23 +124,37 @@ namespace Presentacion{
                     MessageBox.Show("Debe agregar al menos un equipamiento.");
                     return;
                 }
+                EquipamientoServicio servicioEquipamiento = new EquipamientoServicio();
+                List<Equipamiento> todosLosEquipamientos = servicioEquipamiento.Listar();
                 Contratacion contratacion = new Contratacion();
                 contratacion.FechaContratacion = dtpFechaContratacion.Value;
                 contratacion.EstadoContratacion = "Aceptada";
                 contratacion.FechaInicioAlquiler = dtpFechaInicio.Value;
                 contratacion.FechaFinAlquiler = dtpFechaFin.Value;
                 contratacion.IdSolicitud = Convert.ToInt32(cmbSolicitud.SelectedValue);
-                servicio.AceptarSolicitud(contratacion);
-
+                List<DetalleContratacion> detalles = new List<DetalleContratacion>();
+                List<ReservaEquipo> reservas = new List<ReservaEquipo>();
                 foreach (DataRow fila in tablaDetalles.Rows){
                     DetalleContratacion detalle = new DetalleContratacion();
                     detalle.CantidadContratada = Convert.ToInt32(fila["Cantidad"]);
                     detalle.PrecioUnitarioAcordado = Convert.ToDecimal(fila["Precio unitario"]);
-                    detalle.IdContratacion = contratacion.IdContratacion;
                     detalle.IdEquipamiento = Convert.ToInt32(fila["IdEquipamiento"]);
                     detalle.IdTarifa = Convert.ToInt32(fila["IdTarifa"]);
-                    servicioDetalles.Agregar(detalle);
+                    detalles.Add(detalle);
+                    foreach (Equipamiento equipo in todosLosEquipamientos){
+                        if (equipo.IdEquipamiento == detalle.IdEquipamiento &&
+                            equipo.Individualizable != null){
+                            ReservaEquipo reserva = new ReservaEquipo();
+                            reserva.FechaDesde = contratacion.FechaInicioAlquiler;
+                            reserva.FechaHasta = contratacion.FechaFinAlquiler;
+                            reserva.EstadoReserva = "Activa";
+                            reserva.IdEquipamiento = detalle.IdEquipamiento;
+                            reservas.Add(reserva);
+                            break;
+                        }
+                    }
                 }
+                servicio.AceptarSolicitudCompleta(contratacion, detalles, reservas);
                 tablaDetalles.Clear();
                 CargarSolicitudes();
                 CargarContrataciones();
@@ -187,45 +203,49 @@ namespace Presentacion{
             this.Close();
         }
 
-        private void btnAgregarDetalle_Click(object sender, EventArgs e)
-        {
-            try
-            {
-                if (cmbEquipamiento.SelectedIndex == -1)
-                {
+        private void btnAgregarDetalle_Click(object sender, EventArgs e){
+            try{
+                if (cmbEquipamiento.SelectedIndex == -1){
                     MessageBox.Show("Debe seleccionar un equipamiento.");
                     return;
                 }
-                if (cmbTarifa.SelectedIndex == -1)
-                {
+                if (cmbTarifa.SelectedIndex == -1){
                     MessageBox.Show("Debe seleccionar una tarifa.");
                     return;
                 }
-                if (nudCantidad.Value <= 0)
-                {
+                if (nudCantidad.Value <= 0){
                     MessageBox.Show("La cantidad debe ser mayor a cero.");
                     return;
                 }
                 Equipamiento equipo = (Equipamiento)cmbEquipamiento.SelectedItem;
+                if (equipo.Individualizable != null && nudCantidad.Value != 1){
+                    MessageBox.Show("Para un equipo individualizado, la cantidad debe ser 1.");
+                    return;
+                }
                 Tarifa tarifa = (Tarifa)cmbTarifa.SelectedItem;
                 tablaDetalles.Rows.Add(equipo.IdEquipamiento, tarifa.IdTarifa, equipo.Nombre, Convert.ToInt32(nudCantidad.Value), tarifa.Precio);
                 cmbEquipamiento.SelectedIndex = -1;
                 cmbTarifa.DataSource = null;
                 nudCantidad.Value = 1;
             }
-            catch (Exception ex)
-            {
+            catch (Exception ex){
                 MessageBox.Show("Error al agregar el detalle: " + ex.Message);
             }
 
         }
         private void btnQuitarDetalle_Click(object sender, EventArgs e){
-            if (dgvDetallesContratacion.SelectedRows.Count == 0){
+            if (dgvDetallesContratacion.SelectedRows.Count == 0)
+            {
                 MessageBox.Show("Debe seleccionar un detalle para quitar.");
                 return;
             }
             int indice = dgvDetallesContratacion.SelectedRows[0].Index;
             tablaDetalles.Rows.RemoveAt(indice);
+        }
+        private void btnSustituirEquipo_Click(object sender, EventArgs e){
+            FormSustituirEquipo formulario = new FormSustituirEquipo();
+            formulario.ShowDialog();
+            CargarContrataciones();
         }
     }
 }
