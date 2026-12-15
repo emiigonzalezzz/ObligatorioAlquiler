@@ -1,18 +1,15 @@
-﻿using System;
-using System.Collections.Generic;
+﻿using Entidades;
 using Microsoft.Data.SqlClient;
-using Entidades;
 
 namespace AccesoDatos{
     public class EquipamientoRepositorio : IEquipamientoRepositorio{
         public int Agregar(Equipamiento equipo){
             using (SqlConnection conexion = ConexionBD.ObtenerConexion()){
                 string consulta = @"
-                    INSERT INTO EQUIPAMIENTO
-                    (nombre, descripcion, estado, idTipoEquipamiento, idDeposito)
+                    INSERT INTO EQUIPAMIENTO(nombre, descripcion, estado, idTipoEquipamiento, idDeposito)
                     OUTPUT INSERTED.idEquipamiento
                     VALUES (@nombre, @descripcion, @estado, @idTipo, @idDeposito)";
-            using (SqlCommand comando = new SqlCommand(consulta, conexion)){
+                using (SqlCommand comando = new SqlCommand(consulta, conexion)){
                     AgregarParametros(comando, equipo);
                     conexion.Open();
                     return (int)comando.ExecuteScalar();
@@ -22,27 +19,25 @@ namespace AccesoDatos{
         public int AgregarCompleto(
             Equipamiento equipo,
             EquipoIndividualizable individualizable,
-            EquipoPorCantidad porCantidad)
-        {
+            EquipoPorCantidad porCantidad){
             ValidarTipoEspecifico(individualizable, porCantidad);
             using (SqlConnection conexion = ConexionBD.ObtenerConexion()){
                 SqlTransaction transaccion = null;
                 try{
-                conexion.Open();
-                transaccion = conexion.BeginTransaction();
-                string consulta = @"
+                    conexion.Open();
+                    transaccion = conexion.BeginTransaction();
+                    string consulta = @"
                         INSERT INTO EQUIPAMIENTO
                         (nombre, descripcion, estado, idTipoEquipamiento, idDeposito)
                         OUTPUT INSERTED.idEquipamiento
-                        VALUES
-                        (@nombre, @descripcion, @estado, @idTipo, @idDeposito)";
-                 int id;
-                 using (SqlCommand comando = new SqlCommand(
-                        consulta, conexion, transaccion)){
+                        VALUES(@nombre, @descripcion, @estado, @idTipo, @idDeposito)";
+                    int id;
+                    using (SqlCommand comando = new SqlCommand(
+                           consulta, conexion, transaccion)){
                         AgregarParametros(comando, equipo);
                         id = (int)comando.ExecuteScalar();
-                 }
-                 if (individualizable != null){
+                    }
+                    if (individualizable != null){
                         InsertarIndividualizable(
                         conexion, transaccion, id, individualizable);
                     }
@@ -54,7 +49,7 @@ namespace AccesoDatos{
                     return id;
                 }
                 catch{
-                    if(transaccion != null)
+                    if (transaccion != null)
                         transaccion.Rollback();
                     throw;
                 }
@@ -106,11 +101,11 @@ namespace AccesoDatos{
                     }
                     if (individualizable != null){
                         using (SqlCommand borrar = new SqlCommand(
-                            "DELETE FROM EQUIPO_POR_CANTIDAD WHERE idEquipamiento = @id",conexion, transaccion)){
+                            "DELETE FROM EQUIPO_POR_CANTIDAD WHERE idEquipamiento = @id", conexion, transaccion)){
                             borrar.Parameters.AddWithValue("@id", equipo.IdEquipamiento);
                             borrar.ExecuteNonQuery();
                         }
-                        using (SqlCommand existe = new SqlCommand("SELECT COUNT(*) FROM EQUIPO_INDIVIDUALIZABLE WHERE idEquipamiento = @id",conexion, transaccion)){
+                        using (SqlCommand existe = new SqlCommand("SELECT COUNT(*) FROM EQUIPO_INDIVIDUALIZABLE WHERE idEquipamiento = @id", conexion, transaccion)){
                             existe.Parameters.AddWithValue("@id", equipo.IdEquipamiento);
                             int cantidad = (int)existe.ExecuteScalar();
                             if (cantidad > 0){
@@ -134,11 +129,11 @@ namespace AccesoDatos{
                     }
                     else{
                         using (SqlCommand borrar = new SqlCommand(
-                            "DELETE FROM EQUIPO_INDIVIDUALIZABLE WHERE idEquipamiento = @id",conexion, transaccion)){
+                            "DELETE FROM EQUIPO_INDIVIDUALIZABLE WHERE idEquipamiento = @id", conexion, transaccion)){
                             borrar.Parameters.AddWithValue("@id", equipo.IdEquipamiento);
                             borrar.ExecuteNonQuery();
                         }
-                        using (SqlCommand existe = new SqlCommand("SELECT COUNT(*) FROM EQUIPO_POR_CANTIDAD WHERE idEquipamiento = @id",conexion, transaccion)){
+                        using (SqlCommand existe = new SqlCommand("SELECT COUNT(*) FROM EQUIPO_POR_CANTIDAD WHERE idEquipamiento = @id", conexion, transaccion)){
                             existe.Parameters.AddWithValue("@id", equipo.IdEquipamiento);
                             int cantidad = (int)existe.ExecuteScalar();
                             if (cantidad > 0){
@@ -162,7 +157,7 @@ namespace AccesoDatos{
                     transaccion.Commit();
                 }
                 catch{
-                    if(transaccion != null)
+                    if (transaccion != null)
                         transaccion.Rollback();
                     throw;
                 }
@@ -213,11 +208,9 @@ namespace AccesoDatos{
             }
             return lista;
         }
-        private void AgregarParametros(SqlCommand comando, Equipamiento equipo)
-        {
+        private void AgregarParametros(SqlCommand comando, Equipamiento equipo){
             comando.Parameters.AddWithValue("@nombre", equipo.Nombre);
-            comando.Parameters.AddWithValue("@descripcion",
-            (object)equipo.Descripcion ?? DBNull.Value);
+            comando.Parameters.AddWithValue("@descripcion",(object)equipo.Descripcion ?? DBNull.Value);
             comando.Parameters.AddWithValue("@estado", equipo.Estado);
             comando.Parameters.AddWithValue("@idTipo", equipo.IdTipoEquipamiento);
             comando.Parameters.AddWithValue("@idDeposito", equipo.IdDeposito);
@@ -226,14 +219,11 @@ namespace AccesoDatos{
             SqlConnection conexion,
             SqlTransaction transaccion,
             int id,
-            EquipoIndividualizable equipo)
-        {
+            EquipoIndividualizable equipo){
             using (SqlCommand comando = new SqlCommand(@"
-                INSERT INTO EQUIPO_INDIVIDUALIZABLE
-                (idEquipamiento, numeroSerie, modelo, marca)
+                INSERT INTO EQUIPO_INDIVIDUALIZABLE (idEquipamiento, numeroSerie, modelo, marca)
                 VALUES (@id, @serie, @modelo, @marca)",
-                conexion, transaccion))
-            {
+                conexion, transaccion)){
                 AgregarParametrosIndividualizables(comando, id, equipo);
                 comando.ExecuteNonQuery();
             }
@@ -267,8 +257,7 @@ namespace AccesoDatos{
             EquipoPorCantidad porCantidad){
             if ((individualizable == null && porCantidad == null) ||
                 (individualizable != null && porCantidad != null)){
-               throw new Exception(
-                   "Debe seleccionar un único tipo de equipo.");
+                throw new Exception("Debe seleccionar un único tipo de equipo.");
             }
         }
         private Equipamiento LeerEquipamiento(SqlDataReader lector){
@@ -281,8 +270,7 @@ namespace AccesoDatos{
                 IdDeposito = lector.GetInt32(5)
             };
             if (!lector.IsDBNull(6)){
-                equipo.Individualizable = new EquipoIndividualizable
-                {
+                equipo.Individualizable = new EquipoIndividualizable{
                     IdEquipamiento = equipo.IdEquipamiento,
                     NumeroSerie = lector.GetString(6),
                     Modelo = lector.IsDBNull(7) ? null : lector.GetString(7),
@@ -297,5 +285,5 @@ namespace AccesoDatos{
             }
             return equipo;
         }
-    }  
+    }
 }

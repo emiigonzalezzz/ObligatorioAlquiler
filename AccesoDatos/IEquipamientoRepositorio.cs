@@ -1,12 +1,11 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
-using Entidades;
- 
-namespace AccesoDatos{
-    public interface IEquipamientoRepositorio{
+﻿using Entidades;
+
+namespace AccesoDatos
+{
+    public interface IEquipamientoRepositorio
+    {
         int Agregar(Equipamiento equipo);
-        int AgregarCompleto(   
+        int AgregarCompleto(
             Equipamiento equipo,
             EquipoIndividualizable individualizable,
             EquipoPorCantidad porCantidad);

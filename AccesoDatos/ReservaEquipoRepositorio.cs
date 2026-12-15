@@ -1,8 +1,5 @@
 ﻿using Entidades;
 using Microsoft.Data.SqlClient;
-using System;
-using System.Collections.Generic;
-using System.Text;
 
 namespace AccesoDatos{
     public class ReservaEquipoRepositorio : IReservaEquipoRepositorio{
@@ -11,9 +8,9 @@ namespace AccesoDatos{
             using (SqlConnection conexion = ConexionBD.ObtenerConexion()){
                 conexion.Open();
                 string consulta = @"
-                    SELECT idReserva, fechaDesde, fechaHasta,estadoReserva, idEquipamiento, idContratacion
-                    FROM RESERVA_EQUIPO
-                    WHERE idContratacion = @idContratacion";
+                SELECT idReserva, fechaDesde, fechaHasta, estadoReserva,idEquipamiento, idContratacion, idEquipamientoContratado
+                FROM RESERVA_EQUIPO
+                WHERE idContratacion = @idContratacion";
                 SqlCommand comando = new SqlCommand(consulta, conexion);
                 comando.Parameters.AddWithValue("@idContratacion", idContratacion);
                 SqlDataReader lector = comando.ExecuteReader();
@@ -25,6 +22,7 @@ namespace AccesoDatos{
                     reserva.EstadoReserva = lector["estadoReserva"].ToString();
                     reserva.IdEquipamiento = Convert.ToInt32(lector["idEquipamiento"]);
                     reserva.IdContratacion = Convert.ToInt32(lector["idContratacion"]);
+                    reserva.IdEquipamientoContratado = lector["idEquipamientoContratado"] == DBNull.Value ? reserva.IdEquipamiento: Convert.ToInt32(lector["idEquipamientoContratado"]);
                     reservas.Add(reserva);
                 }
             }
@@ -57,7 +55,8 @@ namespace AccesoDatos{
                     comando.ExecuteNonQuery();
                     transaccion.Commit();
                 }
-                catch{
+                catch
+                {
                     transaccion.Rollback();
                     throw;
                 }
@@ -93,22 +92,24 @@ namespace AccesoDatos{
             using (SqlConnection conexion = ConexionBD.ObtenerConexion()){
                 conexion.Open();
                 SqlTransaction transaccion = conexion.BeginTransaction();
-                try{
+                try
+                {
                     string consultaReserva = @"
-                SELECT fechaDesde, fechaHasta, idEquipamiento, idContratacion
-                FROM RESERVA_EQUIPO
-                WHERE idReserva = @idReserva
-                AND estadoReserva = 'Activa'";
+                    SELECT fechaDesde, fechaHasta, idEquipamiento,idContratacion, idEquipamientoContratado
+                    FROM RESERVA_EQUIPO
+                    WHERE idReserva = @idReserva
+                    AND estadoReserva = 'Activa'";
                     SqlCommand comandoReserva = new SqlCommand(consultaReserva, conexion, transaccion);
                     comandoReserva.Parameters.AddWithValue("@idReserva", idReserva);
                     SqlDataReader lector = comandoReserva.ExecuteReader();
-                    if (!lector.Read())throw new Exception("No se encontró una reserva activa.");
+                    if (!lector.Read()) throw new Exception("No se encontró una reserva activa.");
                     DateTime fechaDesde = Convert.ToDateTime(lector["fechaDesde"]);
                     DateTime fechaHasta = Convert.ToDateTime(lector["fechaHasta"]);
                     int idEquipoAnterior = Convert.ToInt32(lector["idEquipamiento"]);
                     int idContratacion = Convert.ToInt32(lector["idContratacion"]);
+                    int idEquipoContratado = lector["idEquipamientoContratado"] == DBNull.Value? idEquipoAnterior : Convert.ToInt32(lector["idEquipamientoContratado"]);
                     lector.Close();
-                    if (idEquipoAnterior == idNuevoEquipamiento)throw new Exception("Debe seleccionar una unidad diferente.");
+                    if (idEquipoAnterior == idNuevoEquipamiento) throw new Exception("Debe seleccionar una unidad diferente.");
                     string consultaDisponibilidad = @"
                 SELECT COUNT(*)
                 FROM EQUIPAMIENTO e
@@ -127,8 +128,7 @@ namespace AccesoDatos{
                     comandoDisponibilidad.Parameters.AddWithValue("@fechaDesde", fechaDesde);
                     comandoDisponibilidad.Parameters.AddWithValue("@fechaHasta", fechaHasta);
                     int disponible = Convert.ToInt32(comandoDisponibilidad.ExecuteScalar());
-                    if (disponible == 0)
-                        throw new Exception("La unidad sustituta no está disponible para esas fechas.");
+                    if (disponible == 0)throw new Exception("La unidad sustituta no está disponible para esas fechas.");
                     string cancelarReserva = @"
                 UPDATE RESERVA_EQUIPO
                 SET estadoReserva = 'Cancelada'
@@ -156,20 +156,22 @@ namespace AccesoDatos{
                 AND estado = 'Disponible'";
                     SqlCommand comandoReservar = new SqlCommand(reservarEquipo, conexion, transaccion);
                     comandoReservar.Parameters.AddWithValue("@idEquipamiento", idNuevoEquipamiento);
-                    if (comandoReservar.ExecuteNonQuery() == 0)
-                        throw new Exception("La unidad sustituta dejó de estar disponible.");
+                    if (comandoReservar.ExecuteNonQuery() == 0)throw new Exception("La unidad sustituta dejó de estar disponible.");
                     string insertarReserva = @"
-                INSERT INTO RESERVA_EQUIPO(fechaDesde, fechaHasta, estadoReserva, idEquipamiento, idContratacion)
-                VALUES(@fechaDesde, @fechaHasta, 'Activa', @idEquipamiento, @idContratacion)";
+                    INSERT INTO RESERVA_EQUIPO
+                    (fechaDesde, fechaHasta, estadoReserva, idEquipamiento,idContratacion, idEquipamientoContratado)
+                    VALUES(@fechaDesde, @fechaHasta, 'Activa', @idEquipamiento,@idContratacion, @idEquipamientoContratado)";
                     SqlCommand comandoInsertar = new SqlCommand(insertarReserva, conexion, transaccion);
                     comandoInsertar.Parameters.AddWithValue("@fechaDesde", fechaDesde);
                     comandoInsertar.Parameters.AddWithValue("@fechaHasta", fechaHasta);
                     comandoInsertar.Parameters.AddWithValue("@idEquipamiento", idNuevoEquipamiento);
                     comandoInsertar.Parameters.AddWithValue("@idContratacion", idContratacion);
+                    comandoInsertar.Parameters.AddWithValue("@idEquipamientoContratado", idEquipoContratado);
                     comandoInsertar.ExecuteNonQuery();
                     transaccion.Commit();
                 }
-                catch{
+                catch
+                {
                     transaccion.Rollback();
                     throw;
                 }

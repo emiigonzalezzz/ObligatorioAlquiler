@@ -1,14 +1,15 @@
 ﻿using Entidades;
 using Microsoft.Data.SqlClient;
-using System;
-using System.Collections.Generic;
-using System.Text;
 
-namespace AccesoDatos{
-    public class InventarioRepositorio : IInventarioRepositorio{
-        public List<Inventario> ObtenerTodos(int? idDeposito, int? idTipo){
+namespace AccesoDatos
+{
+    public class InventarioRepositorio : IInventarioRepositorio
+    {
+        public List<Inventario> ObtenerTodos(int? idDeposito, int? idTipo)
+        {
             List<Inventario> lista = new List<Inventario>();
-            using (SqlConnection conexion = ConexionBD.ObtenerConexion()){
+            using (SqlConnection conexion = ConexionBD.ObtenerConexion())
+            {
                 string consulta = @"
                     SELECT E.idEquipamiento, E.nombre,
                            T.nombre AS tipoEquipamiento,
@@ -32,13 +33,17 @@ namespace AccesoDatos{
                            WHERE (@idDeposito IS NULL OR E.idDeposito = @idDeposito)
                            AND (@idTipo IS NULL OR E.idTipoEquipamiento = @idTipo)
                            ORDER BY E.nombre";
-                using (SqlCommand comando = new SqlCommand(consulta, conexion)){
-                    comando.Parameters.AddWithValue("@idDeposito",(object)idDeposito ?? DBNull.Value);
-                    comando.Parameters.AddWithValue("@idTipo",(object)idTipo ?? DBNull.Value);
+                using (SqlCommand comando = new SqlCommand(consulta, conexion))
+                {
+                    comando.Parameters.AddWithValue("@idDeposito", (object)idDeposito ?? DBNull.Value);
+                    comando.Parameters.AddWithValue("@idTipo", (object)idTipo ?? DBNull.Value);
                     conexion.Open();
-                    using (SqlDataReader lector = comando.ExecuteReader()){
-                        while (lector.Read()){
-                            Inventario item = new Inventario{
+                    using (SqlDataReader lector = comando.ExecuteReader())
+                    {
+                        while (lector.Read())
+                        {
+                            Inventario item = new Inventario
+                            {
                                 IdEquipamiento = lector.GetInt32(0),
                                 Nombre = lector.GetString(1),
                                 TipoEquipamiento = lector.GetString(2),
@@ -49,27 +54,30 @@ namespace AccesoDatos{
                                 Modelo = lector.IsDBNull(7) ? null : lector.GetString(7),
                                 Estado = lector.GetString(8),
                                 Cantidad = lector.GetInt32(9)
-                           };
+                            };
                             lista.Add(item);
-                      }
-                 }
-             }
-       }
+                        }
+                    }
+                }
+            }
             return lista;
-     }
-        public void CambiarEstado(int idEquipamiento, string estado){
-            using (SqlConnection conexion = ConexionBD.ObtenerConexion()){
+        }
+        public void CambiarEstado(int idEquipamiento, string estado)
+        {
+            using (SqlConnection conexion = ConexionBD.ObtenerConexion())
+            {
                 string consulta = @"
                     UPDATE EQUIPAMIENTO
                     SET estado = @estado
                     WHERE idEquipamiento = @id";
-                    using (SqlCommand comando = new SqlCommand(consulta, conexion)){
+                using (SqlCommand comando = new SqlCommand(consulta, conexion))
+                {
                     comando.Parameters.AddWithValue("@estado", estado);
                     comando.Parameters.AddWithValue("@id", idEquipamiento);
                     conexion.Open();
                     comando.ExecuteNonQuery();
-             }
-         }
-     }
- }
+                }
+            }
+        }
+    }
 }

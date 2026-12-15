@@ -7,6 +7,7 @@ namespace Presentacion
             InitializeComponent();
             btnPreparaciones.Click += btnPreparaciones_Click;
             btnEntregas.Click += btnEntregas_Click;
+            btnDevoluciones.Click += btnDevoluciones_Click;
         }
 
         private void label1_Click(object sender, EventArgs e)
@@ -71,6 +72,10 @@ namespace Presentacion
         }
         private void btnEntregas_Click(object sender, EventArgs e){
             FormEntrega formulario = new FormEntrega();
+            formulario.ShowDialog();
+        }
+        private void btnDevoluciones_Click(object sender, EventArgs e){
+            FormDevolucion formulario = new FormDevolucion();
             formulario.ShowDialog();
         }
     }

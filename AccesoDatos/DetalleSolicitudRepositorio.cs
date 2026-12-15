@@ -1,14 +1,15 @@
 ﻿using Entidades;
 using Microsoft.Data.SqlClient;
-using System;
-using System.Collections.Generic;
-using System.Text;
 
-namespace AccesoDatos{
-    public class DetalleSolicitudRepositorio : IDetalleSolicitudRepositorio{
-        public List<DetalleSolicitud> ObtenerPorSolicitud(int idSolicitud){
+namespace AccesoDatos
+{
+    public class DetalleSolicitudRepositorio : IDetalleSolicitudRepositorio
+    {
+        public List<DetalleSolicitud> ObtenerPorSolicitud(int idSolicitud)
+        {
             List<DetalleSolicitud> detalles = new List<DetalleSolicitud>();
-            using (SqlConnection conexion = ConexionBD.ObtenerConexion()){
+            using (SqlConnection conexion = ConexionBD.ObtenerConexion())
+            {
                 conexion.Open();
                 string consulta = @"
                     SELECT idDetalle, cantidadSolicitada, observaciones,idSolicitud, idTipoEquipamiento
@@ -17,7 +18,8 @@ namespace AccesoDatos{
                 SqlCommand comando = new SqlCommand(consulta, conexion);
                 comando.Parameters.AddWithValue("@idSolicitud", idSolicitud);
                 SqlDataReader lector = comando.ExecuteReader();
-                while (lector.Read()){
+                while (lector.Read())
+                {
                     DetalleSolicitud detalle = new DetalleSolicitud();
                     detalle.IdDetalle = Convert.ToInt32(lector["idDetalle"]);
                     detalle.CantidadSolicitada = Convert.ToInt32(lector["cantidadSolicitada"]);
@@ -29,9 +31,11 @@ namespace AccesoDatos{
             }
             return detalles;
         }
-    
-    public void Agregar(DetalleSolicitud detalle){
-            using (SqlConnection conexion = ConexionBD.ObtenerConexion()){
+
+        public void Agregar(DetalleSolicitud detalle)
+        {
+            using (SqlConnection conexion = ConexionBD.ObtenerConexion())
+            {
                 conexion.Open();
                 string consulta = @"
             INSERT INTO DETALLE_SOLICITUD

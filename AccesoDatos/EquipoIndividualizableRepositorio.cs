@@ -1,19 +1,21 @@
 ﻿using Entidades;
 using Microsoft.Data.SqlClient;
-using System;
-using System.Collections.Generic;
-using System.Text;
 
-namespace AccesoDatos{
-    public class EquipoIndividualizableRepositorio : IEquipoIndividualizableRepositorio{
-        public void Agregar(EquipoIndividualizable equipo){
-            using (SqlConnection conexion = ConexionBD.ObtenerConexion()){
+namespace AccesoDatos
+{
+    public class EquipoIndividualizableRepositorio : IEquipoIndividualizableRepositorio
+    {
+        public void Agregar(EquipoIndividualizable equipo)
+        {
+            using (SqlConnection conexion = ConexionBD.ObtenerConexion())
+            {
                 string consulta = @"
                     INSERT INTO EQUIPO_INDIVIDUALIZABLE
                     (idEquipamiento, numeroSerie, modelo, marca)
                     VALUES
                     (@idEquipamiento, @numeroSerie, @modelo, @marca)";
-                using (SqlCommand comando = new SqlCommand(consulta, conexion)){
+                using (SqlCommand comando = new SqlCommand(consulta, conexion))
+                {
                     comando.Parameters.AddWithValue("@idEquipamiento", equipo.IdEquipamiento);
                     comando.Parameters.AddWithValue("@numeroSerie", equipo.NumeroSerie);
                     comando.Parameters.AddWithValue("@modelo", (object)equipo.Modelo ?? System.DBNull.Value);
@@ -23,15 +25,18 @@ namespace AccesoDatos{
                 }
             }
         }
-        public void Modificar(EquipoIndividualizable equipo){
-        using (SqlConnection conexion = ConexionBD.ObtenerConexion()){
-        string consulta = @"
+        public void Modificar(EquipoIndividualizable equipo)
+        {
+            using (SqlConnection conexion = ConexionBD.ObtenerConexion())
+            {
+                string consulta = @"
                     UPDATE EQUIPO_INDIVIDUALIZABLE
                     SET numeroSerie = @numeroSerie,
                         modelo = @modelo,
                         marca = @marca
                     WHERE idEquipamiento = @idEquipamiento";
-        using (SqlCommand comando = new SqlCommand(consulta, conexion)){
+                using (SqlCommand comando = new SqlCommand(consulta, conexion))
+                {
                     comando.Parameters.AddWithValue("@idEquipamiento", equipo.IdEquipamiento);
                     comando.Parameters.AddWithValue("@numeroSerie", equipo.NumeroSerie);
                     comando.Parameters.AddWithValue("@modelo", (object)equipo.Modelo ?? System.DBNull.Value);
@@ -41,18 +46,24 @@ namespace AccesoDatos{
                 }
             }
         }
-        public EquipoIndividualizable ObtenerPorId(int id){
-        using (SqlConnection conexion = ConexionBD.ObtenerConexion()){
+        public EquipoIndividualizable ObtenerPorId(int id)
+        {
+            using (SqlConnection conexion = ConexionBD.ObtenerConexion())
+            {
                 string consulta = @"
                     SELECT idEquipamiento, numeroSerie, modelo, marca
                     FROM EQUIPO_INDIVIDUALIZABLE  
                     WHERE idEquipamiento = @id";
-        using (SqlCommand comando = new SqlCommand(consulta, conexion)){
+                using (SqlCommand comando = new SqlCommand(consulta, conexion))
+                {
                     comando.Parameters.AddWithValue("@id", id);
                     conexion.Open();
-        using (SqlDataReader lector = comando.ExecuteReader()){
-                   if (lector.Read()){
-                        return new EquipoIndividualizable{
+                    using (SqlDataReader lector = comando.ExecuteReader())
+                    {
+                        if (lector.Read())
+                        {
+                            return new EquipoIndividualizable
+                            {
                                 IdEquipamiento = lector.GetInt32(0),
                                 NumeroSerie = lector.GetString(1),
                                 Modelo = lector.IsDBNull(2) ? null : lector.GetString(2),

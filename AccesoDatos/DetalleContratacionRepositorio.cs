@@ -1,14 +1,15 @@
 ﻿using Entidades;
 using Microsoft.Data.SqlClient;
-using System;
-using System.Collections.Generic;
-using System.Text;
 
-namespace AccesoDatos{
-    public class DetalleContratacionRepositorio : IDetalleContratacionRepositorio{
-        public List<DetalleContratacion> ObtenerPorContratacion(int idContratacion){
+namespace AccesoDatos
+{
+    public class DetalleContratacionRepositorio : IDetalleContratacionRepositorio
+    {
+        public List<DetalleContratacion> ObtenerPorContratacion(int idContratacion)
+        {
             List<DetalleContratacion> detalles = new List<DetalleContratacion>();
-            using (SqlConnection conexion = ConexionBD.ObtenerConexion()){
+            using (SqlConnection conexion = ConexionBD.ObtenerConexion())
+            {
                 conexion.Open();
                 string consulta = @"
                     SELECT idDetalleContratacion, cantidadContratada,precioUnitarioAcordado, idContratacion,idEquipamiento, idTarifa
@@ -17,7 +18,8 @@ namespace AccesoDatos{
                 SqlCommand comando = new SqlCommand(consulta, conexion);
                 comando.Parameters.AddWithValue("@idContratacion", idContratacion);
                 SqlDataReader lector = comando.ExecuteReader();
-                while (lector.Read()){
+                while (lector.Read())
+                {
                     DetalleContratacion detalle = new DetalleContratacion();
                     detalle.IdDetalleContratacion = Convert.ToInt32(lector["idDetalleContratacion"]);
                     detalle.CantidadContratada = Convert.ToInt32(lector["cantidadContratada"]);
@@ -30,8 +32,10 @@ namespace AccesoDatos{
             }
             return detalles;
         }
-        public void Agregar(DetalleContratacion detalle){
-            using (SqlConnection conexion = ConexionBD.ObtenerConexion()){
+        public void Agregar(DetalleContratacion detalle)
+        {
+            using (SqlConnection conexion = ConexionBD.ObtenerConexion())
+            {
                 conexion.Open();
                 string consulta = @"
                     INSERT INTO DETALLE_CONTRATACION

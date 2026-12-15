@@ -1,15 +1,15 @@
 ﻿using Entidades;
 using Microsoft.Data.SqlClient;
-using System;
-using System.Collections.Generic;
-using System.Text;
 
 namespace AccesoDatos
 {
-    public class TarifaRepositorio : ITarifaRepositorio{
-        public List<Tarifa> ObtenerTodos(){
+    public class TarifaRepositorio : ITarifaRepositorio
+    {
+        public List<Tarifa> ObtenerTodos()
+        {
             List<Tarifa> tarifas = new List<Tarifa>();
-            using (SqlConnection conexion = ConexionBD.ObtenerConexion()){
+            using (SqlConnection conexion = ConexionBD.ObtenerConexion())
+            {
                 conexion.Open();
                 string consulta = @"
                     SELECT idTarifa, precio, modalidad,fechaDesde, fechaHasta, idTipoEquipamiento
@@ -17,7 +17,8 @@ namespace AccesoDatos
                     ORDER BY idTarifa";
                 SqlCommand comando = new SqlCommand(consulta, conexion);
                 SqlDataReader lector = comando.ExecuteReader();
-                while (lector.Read()){
+                while (lector.Read())
+                {
                     Tarifa tarifa = new Tarifa();
                     tarifa.IdTarifa = Convert.ToInt32(lector["idTarifa"]);
                     tarifa.Precio = Convert.ToDecimal(lector["precio"]);

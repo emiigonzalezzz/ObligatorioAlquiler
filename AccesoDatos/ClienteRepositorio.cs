@@ -2,12 +2,17 @@
 using Microsoft.Data.SqlClient;
 namespace AccesoDatos
 {
-    public class ClienteRepositorio : IClienteRepositorio{
-        public int Agregar(Cliente cliente){
-            using (SqlConnection conexion = ConexionBD.ObtenerConexion()){
+    public class ClienteRepositorio : IClienteRepositorio
+    {
+        public int Agregar(Cliente cliente)
+        {
+            using (SqlConnection conexion = ConexionBD.ObtenerConexion())
+            {
                 conexion.Open();
-                using (SqlTransaction transaccion = conexion.BeginTransaction()){
-                    try{
+                using (SqlTransaction transaccion = conexion.BeginTransaction())
+                {
+                    try
+                    {
                         string sql = @"INSERT INTO CLIENTES
                             (nombre, direccion, email, telefono)
                             VALUES (@nombre, @direccion, @email, @telefono);
@@ -22,7 +27,8 @@ namespace AccesoDatos
                         transaccion.Commit();
                         return id;
                     }
-                    catch{
+                    catch
+                    {
                         transaccion.Rollback();
                         throw;
                     }
@@ -33,43 +39,55 @@ namespace AccesoDatos
             Cliente cliente,
             int id,
             SqlConnection conexion,
-            SqlTransaction transaccion){
+            SqlTransaction transaccion)
+        {
             string sql = "";
-            if (cliente.TipoCliente == "Particular"){
+            if (cliente.TipoCliente == "Particular")
+            {
                 sql = @"INSERT INTO PARTICULAR (idCliente, documento)
                         VALUES (@id, @documento)";
             }
-            else if (cliente.TipoCliente == "Empresa"){
+            else if (cliente.TipoCliente == "Empresa")
+            {
                 sql = @"INSERT INTO EMPRESAS (idCliente, razonSocial, RUT)
                         VALUES (@id, @razonSocial, @rut)";
             }
             else if (cliente.TipoCliente == "Organizacion" ||
-                     cliente.TipoCliente == "Organización"){
+                     cliente.TipoCliente == "Organización")
+            {
                 sql = @"INSERT INTO ORGANIZACION (idCliente, nombre)
                         VALUES (@id, @nombre)";
             }
-            else{
+            else
+            {
                 throw new Exception("Tipo de cliente no válido.");
             }
             SqlCommand comando = new SqlCommand(sql, conexion, transaccion);
             comando.Parameters.AddWithValue("@id", id);
-            if (cliente.TipoCliente == "Particular"){
+            if (cliente.TipoCliente == "Particular")
+            {
                 comando.Parameters.AddWithValue("@documento", cliente.Documento);
             }
-            else if (cliente.TipoCliente == "Empresa"){
+            else if (cliente.TipoCliente == "Empresa")
+            {
                 comando.Parameters.AddWithValue("@razonSocial", cliente.RazonSocial);
                 comando.Parameters.AddWithValue("@rut", cliente.RUT);
             }
-            else{
+            else
+            {
                 comando.Parameters.AddWithValue("@nombre", cliente.Nombre);
             }
             comando.ExecuteNonQuery();
         }
-        public void Modificar(Cliente cliente){
-            using (SqlConnection conexion = ConexionBD.ObtenerConexion()){
+        public void Modificar(Cliente cliente)
+        {
+            using (SqlConnection conexion = ConexionBD.ObtenerConexion())
+            {
                 conexion.Open();
-                using (SqlTransaction transaccion = conexion.BeginTransaction()){
-                    try{
+                using (SqlTransaction transaccion = conexion.BeginTransaction())
+                {
+                    try
+                    {
                         string sql = @"UPDATE CLIENTES
                             SET nombre = @nombre,
                                 direccion = @direccion,
@@ -92,15 +110,18 @@ namespace AccesoDatos
                         GuardarTipoCliente(cliente, cliente.IdCliente, conexion, transaccion);
                         transaccion.Commit();
                     }
-                    catch{
+                    catch
+                    {
                         transaccion.Rollback();
                         throw;
                     }
                 }
             }
         }
-        public Cliente ObtenerPorId(int id){
-            using (SqlConnection conexion = ConexionBD.ObtenerConexion()){
+        public Cliente ObtenerPorId(int id)
+        {
+            using (SqlConnection conexion = ConexionBD.ObtenerConexion())
+            {
                 conexion.Open();
                 string sql = @"SELECT c.*, 
                     p.documento,
@@ -118,22 +139,27 @@ namespace AccesoDatos
                     WHERE c.idCliente = @id";
                 SqlCommand comando = new SqlCommand(sql, conexion);
                 comando.Parameters.AddWithValue("@id", id);
-                using (SqlDataReader lector = comando.ExecuteReader()){
+                using (SqlDataReader lector = comando.ExecuteReader())
+                {
                     if (lector.Read())
                         return CargarCliente(lector);
                 }
             }
             return null;
         }
-        public List<Cliente> ObtenerTodos(){
+        public List<Cliente> ObtenerTodos()
+        {
             return ListarClientes(false);
         }
-        public List<Cliente> ListarActivos(){
+        public List<Cliente> ListarActivos()
+        {
             return ListarClientes(true);
         }
-        private List<Cliente> ListarClientes(bool soloActivos){
+        private List<Cliente> ListarClientes(bool soloActivos)
+        {
             List<Cliente> clientes = new List<Cliente>();
-            using (SqlConnection conexion = ConexionBD.ObtenerConexion()){
+            using (SqlConnection conexion = ConexionBD.ObtenerConexion())
+            {
                 conexion.Open();
                 string sql = @"SELECT c.*,
                     p.documento,
@@ -151,16 +177,20 @@ namespace AccesoDatos
                 if (soloActivos)
                     sql += " WHERE c.activo = 1";
                 SqlCommand comando = new SqlCommand(sql, conexion);
-                using (SqlDataReader lector = comando.ExecuteReader()){
-                    while (lector.Read()){
+                using (SqlDataReader lector = comando.ExecuteReader())
+                {
+                    while (lector.Read())
+                    {
                         clientes.Add(CargarCliente(lector));
                     }
                 }
             }
             return clientes;
         }
-        public Cliente ObtenerPorDocumento(string documento){
-            using (SqlConnection conexion = ConexionBD.ObtenerConexion()){
+        public Cliente ObtenerPorDocumento(string documento)
+        {
+            using (SqlConnection conexion = ConexionBD.ObtenerConexion())
+            {
                 conexion.Open();
                 string sql = @"SELECT c.*,
                     p.documento,
@@ -178,15 +208,18 @@ namespace AccesoDatos
                     WHERE p.documento = @documento OR e.RUT = @documento";
                 SqlCommand comando = new SqlCommand(sql, conexion);
                 comando.Parameters.AddWithValue("@documento", documento);
-                using (SqlDataReader lector = comando.ExecuteReader()){
+                using (SqlDataReader lector = comando.ExecuteReader())
+                {
                     if (lector.Read())
-                    return CargarCliente(lector);
+                        return CargarCliente(lector);
                 }
             }
             return null;
         }
-        private Cliente CargarCliente(SqlDataReader lector){
-            return new Cliente{
+        private Cliente CargarCliente(SqlDataReader lector)
+        {
+            return new Cliente
+            {
                 IdCliente = Convert.ToInt32(lector["idCliente"]),
                 Nombre = Convert.ToString(lector["nombre"]),
                 Direccion = Convert.ToString(lector["direccion"]),
@@ -199,8 +232,10 @@ namespace AccesoDatos
                 RUT = Convert.ToString(lector["RUT"])
             };
         }
-        public void Desactivar(int id){
-            using (SqlConnection conexion = ConexionBD.ObtenerConexion()){
+        public void Desactivar(int id)
+        {
+            using (SqlConnection conexion = ConexionBD.ObtenerConexion())
+            {
                 conexion.Open();
                 string sql = @"UPDATE CLIENTES
                                SET activo = 0
