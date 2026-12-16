@@ -18,6 +18,7 @@ namespace Presentacion{
         private EquipamientoServicio servicioEquipamiento = new EquipamientoServicio();
         private ReservaEquipoServicio servicioReservas = new ReservaEquipoServicio();
         private List<DetalleDevolucion> detallesDevolucion = new List<DetalleDevolucion>();
+        private List<CargoAdicional> cargosAdicionales = new List<CargoAdicional>();
         public FormDevolucion(){
             InitializeComponent();
             CargarContrataciones();
@@ -58,7 +59,7 @@ namespace Presentacion{
             List<int> idsEquipamientos = new List<int>();
             foreach (DetalleContratacion detalle in detalles){
                 Equipamiento equipo = equipamientos.FirstOrDefault(e => e.IdEquipamiento == detalle.IdEquipamiento);
-                if (equipo != null &&(equipo.PorCantidad != null || (equipo.Individualizable != null && !reservas.Any(r => r.IdEquipamiento == equipo.IdEquipamiento)))){
+                if (equipo != null && (equipo.PorCantidad != null || (equipo.Individualizable != null && !reservas.Any(r => r.IdEquipamiento == equipo.IdEquipamiento)))){
                     idsEquipamientos.Add(equipo.IdEquipamiento);
                 }
             }
@@ -109,8 +110,7 @@ namespace Presentacion{
                 MessageBox.Show("Debe indicar el estado general.");
                 return;
             }
-            if (detallesDevolucion.Count == 0)
-            {
+            if (detallesDevolucion.Count == 0){
                 MessageBox.Show("Debe agregar al menos un detalle de devolución.");
                 return;
             }
@@ -122,13 +122,10 @@ namespace Presentacion{
             Dictionary<int, int> cantidadesContabilizadas = new Dictionary<int, int>();
             foreach (DetalleDevolucion detalle in detallesAnteriores.Concat(detallesDevolucion)){
                 int idOriginal = detalle.IdEquipamiento;
-                ReservaEquipo reserva = reservasContratacion.FirstOrDefault(r => r.IdEquipamiento == detalle.IdEquipamiento);
-                if (reserva != null)
-                    idOriginal = reserva.IdEquipamientoContratado;
-                if (!cantidadesContabilizadas.ContainsKey(idOriginal))
-                    cantidadesContabilizadas[idOriginal] = 0;
-                    cantidadesContabilizadas[idOriginal] +=
-                    detalle.CantidadRecibida + detalle.Faltante;
+                ReservaEquipo reserva = reservasContratacion.Where(r => r.IdEquipamiento == detalle.IdEquipamiento).OrderByDescending(r => r.EstadoReserva == "Activa").FirstOrDefault();
+                if (reserva != null)idOriginal = reserva.IdEquipamientoContratado;
+                if (!cantidadesContabilizadas.ContainsKey(idOriginal))cantidadesContabilizadas[idOriginal] = 0;
+                cantidadesContabilizadas[idOriginal] += detalle.CantidadRecibida + detalle.Faltante;
             }
             foreach (var cantidad in cantidadesContabilizadas){
                 bool equipamientoContratado = detallesContratados.Any(d => d.IdEquipamiento == cantidad.Key);
@@ -150,14 +147,15 @@ namespace Presentacion{
                 devolucion.FechaHora = dtpFechaHora.Value;
                 devolucion.EstadoGeneral = cmbEstadoGeneral.SelectedItem.ToString();
                 devolucion.Observaciones = txtObservaciones.Text.Trim();
-                devolucion.IdContratacion =Convert.ToInt32(cmbContratacion.SelectedValue);
-                servicio.AgregarCompleta(devolucion, detallesDevolucion);
+                devolucion.IdContratacion = Convert.ToInt32(cmbContratacion.SelectedValue);
+                servicio.AgregarCompleta(devolucion, detallesDevolucion, cargosAdicionales);
                 dgvDevoluciones.DataSource = null;
                 dgvDevoluciones.DataSource = servicio.Listar();
                 MessageBox.Show("Devolución registrada correctamente.");
                 btnLimpiar_Click(sender, e);
             }
-            catch (Exception ex){MessageBox.Show(ex.Message, "Error al registrar devolución", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            catch (Exception ex){
+                MessageBox.Show(ex.Message, "Error al registrar devolución", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
         private void btnLimpiar_Click(object sender, EventArgs e){
@@ -173,10 +171,11 @@ namespace Presentacion{
             txtObservacionesDetalle.Clear();
             detallesDevolucion.Clear();
             dgvDetallesDevolucion.DataSource = null;
+            cargosAdicionales.Clear();
+            btnAgregarCargo.Text = "Agregar cargo adicional";
         }
 
-        private void btnVolver_Click(object sender, EventArgs e)
-        {
+        private void btnVolver_Click(object sender, EventArgs e){
             this.Close();
         }
 
@@ -194,7 +193,7 @@ namespace Presentacion{
             List<DetalleContratacion> detallesContratados = servicioDetallesContratacion.ListarPorContratacion(idContratacion);
             int cantidadContratada = 0;
             if (equipo.Individualizable != null){
-                ReservaEquipo reservaActiva = servicioReservas.ListarPorContratacion(idContratacion).FirstOrDefault(r =>r.IdEquipamiento == equipo.IdEquipamiento &&r.EstadoReserva == "Activa");
+                ReservaEquipo reservaActiva = servicioReservas.ListarPorContratacion(idContratacion).FirstOrDefault(r => r.IdEquipamiento == equipo.IdEquipamiento && r.EstadoReserva == "Activa");
                 if (reservaActiva != null){
                     List<ReservaEquipo> reservas = servicioReservas.ListarPorContratacion(idContratacion);
                     cantidadContratada = reservas.Count(r => r.EstadoReserva == "Activa" && r.IdEquipamiento == equipo.IdEquipamiento);
@@ -237,6 +236,22 @@ namespace Presentacion{
             if (indice >= 0 && indice < detallesDevolucion.Count){
                 detallesDevolucion.RemoveAt(indice);
                 CargarDetallesEnGrilla();
+            }
+        }
+
+        private void btnAgregarCargo_Click(object sender, EventArgs e){
+            if (cmbContratacion.SelectedIndex == -1){
+                MessageBox.Show("Seleccioná una contratación primero.");
+                return;
+            }
+            using (FormCargoAdicional formulario = new FormCargoAdicional()){
+                if (formulario.ShowDialog() == DialogResult.OK){
+                    CargoAdicional cargo = formulario.Cargo;
+                    cargo.IdContratacion = Convert.ToInt32(cmbContratacion.SelectedValue);
+                    cargosAdicionales.Add(cargo);
+                    btnAgregarCargo.Text = "Cargos agregados: " + cargosAdicionales.Count;
+                    MessageBox.Show("Cargo adicional agregado correctamente.");
+                }
             }
         }
     }

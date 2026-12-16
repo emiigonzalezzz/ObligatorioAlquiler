@@ -56,6 +56,7 @@
             dgvDetallesDevolucion = new DataGridView();
             lblCantidadRecibida = new Label();
             nudCantidadRecibida = new NumericUpDown();
+            btnAgregarCargo = new Button();
             ((System.ComponentModel.ISupportInitialize)dgvDevoluciones).BeginInit();
             ((System.ComponentModel.ISupportInitialize)nudFaltante).BeginInit();
             ((System.ComponentModel.ISupportInitialize)dgvDetallesDevolucion).BeginInit();
@@ -157,7 +158,7 @@
             // 
             lblTitulo.AutoSize = true;
             lblTitulo.Font = new Font("Segoe UI Black", 20.25F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            lblTitulo.Location = new Point(268, 12);
+            lblTitulo.Location = new Point(105, 12);
             lblTitulo.Name = "lblTitulo";
             lblTitulo.Size = new Size(396, 37);
             lblTitulo.TabIndex = 9;
@@ -344,11 +345,25 @@
             nudCantidadRecibida.Size = new Size(202, 23);
             nudCantidadRecibida.TabIndex = 40;
             // 
+            // btnAgregarCargo
+            // 
+            btnAgregarCargo.BackColor = Color.SteelBlue;
+            btnAgregarCargo.Font = new Font("Segoe UI Semibold", 11.25F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            btnAgregarCargo.ForeColor = Color.White;
+            btnAgregarCargo.Location = new Point(573, 16);
+            btnAgregarCargo.Name = "btnAgregarCargo";
+            btnAgregarCargo.Size = new Size(185, 29);
+            btnAgregarCargo.TabIndex = 47;
+            btnAgregarCargo.Text = "Agregar cargo adicional";
+            btnAgregarCargo.UseVisualStyleBackColor = false;
+            btnAgregarCargo.Click += btnAgregarCargo_Click;
+            // 
             // FormDevolucion
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(914, 412);
+            Controls.Add(btnAgregarCargo);
             Controls.Add(nudCantidadRecibida);
             Controls.Add(lblCantidadRecibida);
             Controls.Add(dgvDetallesDevolucion);
@@ -421,5 +436,6 @@
         private DataGridView dgvDetallesDevolucion;
         private Label lblCantidadRecibida;
         private NumericUpDown nudCantidadRecibida;
+        private Button btnAgregarCargo;
     }
 }

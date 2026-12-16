@@ -96,6 +96,7 @@
             // 
             // dgvSolicitudes
             // 
+            dgvSolicitudes.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
             dgvSolicitudes.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             dgvSolicitudes.Location = new Point(12, 288);
             dgvSolicitudes.Name = "dgvSolicitudes";

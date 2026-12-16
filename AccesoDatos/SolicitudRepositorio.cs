@@ -1,26 +1,20 @@
 ﻿using Entidades;
 using Microsoft.Data.SqlClient;
 
-namespace AccesoDatos
-{
-    public class SolicitudRepositorio : ISolicitudRepositorio
-    {
-        public List<Solicitud> ObtenerTodos()
-        {
+namespace AccesoDatos{
+    public class SolicitudRepositorio : ISolicitudRepositorio{
+        public List<Solicitud> ObtenerTodos(){
             List<Solicitud> solicitudes = new List<Solicitud>();
             using (SqlConnection conexion = ConexionBD.ObtenerConexion())
-            {
+{
                 conexion.Open();
                 string sql = @"SELECT idSolicitud, fechaSolicitud,estadoSolicitud, observaciones, idCliente
                                FROM SOLICITUD
                                ORDER BY idSolicitud";
                 SqlCommand comando = new SqlCommand(sql, conexion);
-                using (SqlDataReader lector = comando.ExecuteReader())
-                {
-                    while (lector.Read())
-                    {
-                        solicitudes.Add(new Solicitud
-                        {
+                using (SqlDataReader lector = comando.ExecuteReader()){
+                    while (lector.Read()){
+                        solicitudes.Add(new Solicitud{
                             IdSolicitud = Convert.ToInt32(lector["idSolicitud"]),
                             FechaSolicitud = Convert.ToDateTime(lector["fechaSolicitud"]),
                             EstadoSolicitud = Convert.ToString(lector["estadoSolicitud"]),
@@ -32,10 +26,8 @@ namespace AccesoDatos
             }
             return solicitudes;
         }
-        public void Agregar(Solicitud solicitud)
-        {
-            using (SqlConnection conexion = ConexionBD.ObtenerConexion())
-            {
+        public void Agregar(Solicitud solicitud){
+            using (SqlConnection conexion = ConexionBD.ObtenerConexion()){
                 conexion.Open();
                 string sql = @"INSERT INTO SOLICITUD(fechaSolicitud, estadoSolicitud, observaciones, idCliente)
                                VALUES (@fecha, @estado, @observaciones, @idCliente)";
@@ -47,10 +39,8 @@ namespace AccesoDatos
                 comando.ExecuteNonQuery();
             }
         }
-        public void CambiarEstado(int idSolicitud, string estado)
-        {
-            using (SqlConnection conexion = ConexionBD.ObtenerConexion())
-            {
+        public void CambiarEstado(int idSolicitud, string estado){
+            using (SqlConnection conexion = ConexionBD.ObtenerConexion()){
                 conexion.Open();
                 string sql = @"UPDATE SOLICITUD
                        SET estadoSolicitud = @estado

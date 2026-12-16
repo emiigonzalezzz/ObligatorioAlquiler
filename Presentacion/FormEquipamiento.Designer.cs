@@ -295,6 +295,7 @@
             // 
             // dgvEquipamiento
             // 
+            dgvEquipamiento.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
             dgvEquipamiento.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             dgvEquipamiento.Location = new Point(51, 291);
             dgvEquipamiento.MultiSelect = false;

@@ -55,17 +55,14 @@ namespace AccesoDatos{
                     comando.ExecuteNonQuery();
                     transaccion.Commit();
                 }
-                catch
-                {
+                catch{
                     transaccion.Rollback();
                     throw;
                 }
             }
         }
-        public bool EstaDisponible(int idEquipamiento, DateTime fechaDesde, DateTime fechaHasta)
-        {
-            using (SqlConnection conexion = ConexionBD.ObtenerConexion())
-            {
+        public bool EstaDisponible(int idEquipamiento, DateTime fechaDesde, DateTime fechaHasta){
+            using (SqlConnection conexion = ConexionBD.ObtenerConexion()){
                 conexion.Open();
                 string consulta = @"
             SELECT COUNT(*)
@@ -92,8 +89,7 @@ namespace AccesoDatos{
             using (SqlConnection conexion = ConexionBD.ObtenerConexion()){
                 conexion.Open();
                 SqlTransaction transaccion = conexion.BeginTransaction();
-                try
-                {
+                try{
                     string consultaReserva = @"
                     SELECT fechaDesde, fechaHasta, idEquipamiento,idContratacion, idEquipamientoContratado
                     FROM RESERVA_EQUIPO
@@ -140,7 +136,7 @@ namespace AccesoDatos{
                 UPDATE EQUIPAMIENTO
                 SET estado = 'Disponible'
                 WHERE idEquipamiento = @idEquipamiento
-                AND NOT EXISTS (
+                AND NOT EXISTS(
                     SELECT 1
                     FROM RESERVA_EQUIPO
                     WHERE idEquipamiento = @idEquipamiento
@@ -158,8 +154,7 @@ namespace AccesoDatos{
                     comandoReservar.Parameters.AddWithValue("@idEquipamiento", idNuevoEquipamiento);
                     if (comandoReservar.ExecuteNonQuery() == 0)throw new Exception("La unidad sustituta dejó de estar disponible.");
                     string insertarReserva = @"
-                    INSERT INTO RESERVA_EQUIPO
-                    (fechaDesde, fechaHasta, estadoReserva, idEquipamiento,idContratacion, idEquipamientoContratado)
+                    INSERT INTO RESERVA_EQUIPO(fechaDesde, fechaHasta, estadoReserva, idEquipamiento,idContratacion, idEquipamientoContratado)
                     VALUES(@fechaDesde, @fechaHasta, 'Activa', @idEquipamiento,@idContratacion, @idEquipamientoContratado)";
                     SqlCommand comandoInsertar = new SqlCommand(insertarReserva, conexion, transaccion);
                     comandoInsertar.Parameters.AddWithValue("@fechaDesde", fechaDesde);
@@ -170,8 +165,7 @@ namespace AccesoDatos{
                     comandoInsertar.ExecuteNonQuery();
                     transaccion.Commit();
                 }
-                catch
-                {
+                catch{
                     transaccion.Rollback();
                     throw;
                 }

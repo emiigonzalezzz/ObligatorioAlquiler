@@ -110,6 +110,7 @@
             // 
             // dgvPreparaciones
             // 
+            dgvPreparaciones.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
             dgvPreparaciones.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             dgvPreparaciones.Location = new Point(12, 273);
             dgvPreparaciones.Name = "dgvPreparaciones";

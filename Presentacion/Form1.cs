@@ -66,16 +66,37 @@ namespace Presentacion
             FormDetalleSolicitud formulario = new FormDetalleSolicitud();
             formulario.ShowDialog();
         }
-        private void btnPreparaciones_Click(object sender, EventArgs e){
+        private void btnPreparaciones_Click(object sender, EventArgs e)
+        {
             FormPreparacion formulario = new FormPreparacion();
             formulario.ShowDialog();
         }
-        private void btnEntregas_Click(object sender, EventArgs e){
+        private void btnEntregas_Click(object sender, EventArgs e)
+        {
             FormEntrega formulario = new FormEntrega();
             formulario.ShowDialog();
         }
-        private void btnDevoluciones_Click(object sender, EventArgs e){
+        private void btnDevoluciones_Click(object sender, EventArgs e)
+        {
             FormDevolucion formulario = new FormDevolucion();
+            formulario.ShowDialog();
+        }
+
+        private void btnMantenimiento_Click(object sender, EventArgs e)
+        {
+            FormMantenimiento formulario = new FormMantenimiento();
+            formulario.ShowDialog();
+        }
+
+        private void btnPagos_Click(object sender, EventArgs e)
+        {
+            FormPago formulario = new FormPago();
+            formulario.ShowDialog();
+        }
+
+        private void btnReportes_Click(object sender, EventArgs e)
+        {
+            FormReportes formulario = new FormReportes();
             formulario.ShowDialog();
         }
     }

@@ -43,6 +43,8 @@
             btnDetalleSolicitud = new Button();
             btnPreparaciones = new Button();
             btnEntregas = new Button();
+            btnMantenimiento = new Button();
+            btnPagos = new Button();
             SuspendLayout();
             // 
             // lblTitulo
@@ -72,7 +74,7 @@
             btnClientes.FlatStyle = FlatStyle.Flat;
             btnClientes.Font = new Font("Segoe UI", 11.25F, FontStyle.Bold, GraphicsUnit.Point, 0);
             btnClientes.ForeColor = Color.White;
-            btnClientes.Location = new Point(27, 113);
+            btnClientes.Location = new Point(27, 100);
             btnClientes.Name = "btnClientes";
             btnClientes.Size = new Size(235, 33);
             btnClientes.TabIndex = 2;
@@ -98,7 +100,7 @@
             btnSolicitudes.FlatStyle = FlatStyle.Flat;
             btnSolicitudes.Font = new Font("Segoe UI", 11.25F, FontStyle.Bold, GraphicsUnit.Point, 0);
             btnSolicitudes.ForeColor = Color.White;
-            btnSolicitudes.Location = new Point(537, 115);
+            btnSolicitudes.Location = new Point(537, 102);
             btnSolicitudes.Name = "btnSolicitudes";
             btnSolicitudes.Size = new Size(235, 33);
             btnSolicitudes.TabIndex = 11;
@@ -112,7 +114,7 @@
             btnInventario.FlatStyle = FlatStyle.Flat;
             btnInventario.Font = new Font("Segoe UI", 11.25F, FontStyle.Bold, GraphicsUnit.Point, 0);
             btnInventario.ForeColor = Color.White;
-            btnInventario.Location = new Point(288, 115);
+            btnInventario.Location = new Point(288, 102);
             btnInventario.Name = "btnInventario";
             btnInventario.Size = new Size(235, 31);
             btnInventario.TabIndex = 12;
@@ -126,7 +128,7 @@
             btnTipos.FlatStyle = FlatStyle.Flat;
             btnTipos.Font = new Font("Segoe UI", 11.25F, FontStyle.Bold, GraphicsUnit.Point, 0);
             btnTipos.ForeColor = Color.White;
-            btnTipos.Location = new Point(27, 172);
+            btnTipos.Location = new Point(27, 149);
             btnTipos.Name = "btnTipos";
             btnTipos.Size = new Size(235, 33);
             btnTipos.TabIndex = 13;
@@ -140,7 +142,7 @@
             btnDepositos.FlatStyle = FlatStyle.Flat;
             btnDepositos.Font = new Font("Segoe UI", 11.25F, FontStyle.Bold, GraphicsUnit.Point, 0);
             btnDepositos.ForeColor = Color.White;
-            btnDepositos.Location = new Point(288, 172);
+            btnDepositos.Location = new Point(288, 151);
             btnDepositos.Name = "btnDepositos";
             btnDepositos.Size = new Size(235, 31);
             btnDepositos.TabIndex = 14;
@@ -154,11 +156,11 @@
             btnDevoluciones.FlatStyle = FlatStyle.Flat;
             btnDevoluciones.Font = new Font("Segoe UI", 11.25F, FontStyle.Bold, GraphicsUnit.Point, 0);
             btnDevoluciones.ForeColor = Color.White;
-            btnDevoluciones.Location = new Point(27, 230);
+            btnDevoluciones.Location = new Point(27, 198);
             btnDevoluciones.Name = "btnDevoluciones";
             btnDevoluciones.Size = new Size(235, 33);
             btnDevoluciones.TabIndex = 15;
-            btnDevoluciones.Text = "Devoluciones y pagos";
+            btnDevoluciones.Text = "Devoluciones";
             btnDevoluciones.UseVisualStyleBackColor = false;
             // 
             // btnContrataciones
@@ -167,7 +169,7 @@
             btnContrataciones.FlatStyle = FlatStyle.Flat;
             btnContrataciones.Font = new Font("Segoe UI", 11.25F, FontStyle.Bold, GraphicsUnit.Point, 0);
             btnContrataciones.ForeColor = Color.White;
-            btnContrataciones.Location = new Point(537, 172);
+            btnContrataciones.Location = new Point(537, 151);
             btnContrataciones.Name = "btnContrataciones";
             btnContrataciones.Size = new Size(235, 33);
             btnContrataciones.TabIndex = 16;
@@ -181,12 +183,13 @@
             btnReportes.FlatStyle = FlatStyle.Flat;
             btnReportes.Font = new Font("Segoe UI", 11.25F, FontStyle.Bold, GraphicsUnit.Point, 0);
             btnReportes.ForeColor = Color.White;
-            btnReportes.Location = new Point(537, 230);
+            btnReportes.Location = new Point(537, 198);
             btnReportes.Name = "btnReportes";
             btnReportes.Size = new Size(235, 33);
             btnReportes.TabIndex = 17;
             btnReportes.Text = "Reportes";
             btnReportes.UseVisualStyleBackColor = false;
+            btnReportes.Click += btnReportes_Click;
             // 
             // btnEquipamiento
             // 
@@ -194,7 +197,7 @@
             btnEquipamiento.FlatStyle = FlatStyle.Flat;
             btnEquipamiento.Font = new Font("Segoe UI", 11.25F, FontStyle.Bold, GraphicsUnit.Point, 0);
             btnEquipamiento.ForeColor = Color.White;
-            btnEquipamiento.Location = new Point(288, 230);
+            btnEquipamiento.Location = new Point(288, 198);
             btnEquipamiento.Name = "btnEquipamiento";
             btnEquipamiento.Size = new Size(235, 33);
             btnEquipamiento.TabIndex = 18;
@@ -208,7 +211,7 @@
             btnDetalleSolicitud.FlatStyle = FlatStyle.Flat;
             btnDetalleSolicitud.Font = new Font("Segoe UI", 11.25F, FontStyle.Bold, GraphicsUnit.Point, 0);
             btnDetalleSolicitud.ForeColor = Color.White;
-            btnDetalleSolicitud.Location = new Point(27, 294);
+            btnDetalleSolicitud.Location = new Point(27, 246);
             btnDetalleSolicitud.Name = "btnDetalleSolicitud";
             btnDetalleSolicitud.Size = new Size(235, 33);
             btnDetalleSolicitud.TabIndex = 19;
@@ -222,7 +225,7 @@
             btnPreparaciones.FlatStyle = FlatStyle.Flat;
             btnPreparaciones.Font = new Font("Segoe UI", 11.25F, FontStyle.Bold, GraphicsUnit.Point, 0);
             btnPreparaciones.ForeColor = Color.White;
-            btnPreparaciones.Location = new Point(288, 294);
+            btnPreparaciones.Location = new Point(288, 246);
             btnPreparaciones.Name = "btnPreparaciones";
             btnPreparaciones.Size = new Size(235, 33);
             btnPreparaciones.TabIndex = 20;
@@ -235,18 +238,48 @@
             btnEntregas.FlatStyle = FlatStyle.Flat;
             btnEntregas.Font = new Font("Segoe UI", 11.25F, FontStyle.Bold, GraphicsUnit.Point, 0);
             btnEntregas.ForeColor = Color.White;
-            btnEntregas.Location = new Point(537, 294);
+            btnEntregas.Location = new Point(537, 246);
             btnEntregas.Name = "btnEntregas";
             btnEntregas.Size = new Size(235, 33);
             btnEntregas.TabIndex = 21;
             btnEntregas.Text = "Entregas";
             btnEntregas.UseVisualStyleBackColor = false;
             // 
+            // btnMantenimiento
+            // 
+            btnMantenimiento.BackColor = Color.SteelBlue;
+            btnMantenimiento.FlatStyle = FlatStyle.Flat;
+            btnMantenimiento.Font = new Font("Segoe UI", 11.25F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            btnMantenimiento.ForeColor = Color.White;
+            btnMantenimiento.Location = new Point(27, 297);
+            btnMantenimiento.Name = "btnMantenimiento";
+            btnMantenimiento.Size = new Size(235, 33);
+            btnMantenimiento.TabIndex = 22;
+            btnMantenimiento.Text = "Mantenimiento";
+            btnMantenimiento.UseVisualStyleBackColor = false;
+            btnMantenimiento.Click += btnMantenimiento_Click;
+            // 
+            // btnPagos
+            // 
+            btnPagos.BackColor = Color.SteelBlue;
+            btnPagos.FlatStyle = FlatStyle.Flat;
+            btnPagos.Font = new Font("Segoe UI", 11.25F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            btnPagos.ForeColor = Color.White;
+            btnPagos.Location = new Point(288, 297);
+            btnPagos.Name = "btnPagos";
+            btnPagos.Size = new Size(235, 33);
+            btnPagos.TabIndex = 23;
+            btnPagos.Text = "Pagos";
+            btnPagos.UseVisualStyleBackColor = false;
+            btnPagos.Click += btnPagos_Click;
+            // 
             // Form1
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(784, 411);
+            Controls.Add(btnPagos);
+            Controls.Add(btnMantenimiento);
             Controls.Add(btnEntregas);
             Controls.Add(btnPreparaciones);
             Controls.Add(btnDetalleSolicitud);
@@ -287,5 +320,7 @@
         private Button btnDetalleSolicitud;
         private Button btnPreparaciones;
         private Button btnEntregas;
+        private Button btnMantenimiento;
+        private Button btnPagos;
     }
 }

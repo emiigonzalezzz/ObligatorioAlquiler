@@ -113,6 +113,7 @@
             // 
             // dgvEntregas
             // 
+            dgvEntregas.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
             dgvEntregas.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             dgvEntregas.Location = new Point(12, 223);
             dgvEntregas.Name = "dgvEntregas";

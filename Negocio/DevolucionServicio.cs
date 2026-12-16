@@ -15,10 +15,7 @@ namespace Negocio{
             if (string.IsNullOrWhiteSpace(devolucion.EstadoGeneral))throw new Exception("Debe indicar el estado general.");
             repositorio.Agregar(devolucion);
         }
-        public void AgregarCompleta(
-            Devolucion devolucion,
-            List<DetalleDevolucion> detalles)
-        {
+        public void AgregarCompleta(Devolucion devolucion, List<DetalleDevolucion> detalles, List<CargoAdicional> cargos){
             if (devolucion == null)throw new Exception("La devolución es obligatoria.");
             if (devolucion.IdContratacion <= 0)throw new Exception("Debe seleccionar una contratación.");
             if (string.IsNullOrWhiteSpace(devolucion.EstadoGeneral))throw new Exception("Debe indicar el estado general.");
@@ -28,7 +25,7 @@ namespace Negocio{
                 if (string.IsNullOrWhiteSpace(detalle.EstadoRecibido))throw new Exception("Todos los detalles deben tener un estado recibido.");
                 if (detalle.CantidadRecibida < 0 || detalle.Faltante < 0)throw new Exception("Las cantidades no pueden ser negativas.");
             }
-            repositorio.AgregarCompleta(devolucion, detalles);
+            repositorio.AgregarCompleta(devolucion, detalles, cargos);
         }
     }
 }
